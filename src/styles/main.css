@@ -1,0 +1,41 @@
+@import 'base/_reset.css';
+@import 'helpers/_variables.css';
+@import 'components/_navbar.css' layer(layout);
+
+:root {
+  color-scheme: light;
+
+  --paper: #f7f6f3; /* page background */
+  --ink: #15161b; /* primary text */
+  --ink-soft: #5b5d66; /* secondary text */
+  --signal: #3d3dff; /* the one accent color */
+  --line: #e4e2dc; /* borders, rules */
+  --surface: #efeeea; /* cards, raised panels */
+}
+
+.dark {
+  color-scheme: dark;
+
+  --paper: #101114;
+  --ink: #f2f1ed;
+  --ink-soft: #9a9ca6;
+  --signal: #7b7bff;
+  --line: #26272c;
+  --surface: #1a1b20;
+}
+
+@layer base {
+    body {
+        background-color: var(--paper);
+        color: var(--ink);
+        -webkit-font-smoothing: antialiased;
+    }
+}
+
+@layer layout {
+    body {
+        min-height: 100dvh;
+        display: grid;
+        max-width: var(--max-layout-width)
+    }
+}

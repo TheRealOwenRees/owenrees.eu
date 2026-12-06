@@ -1,0 +1,30 @@
+---
+import { SITE, NAV_LINKS } from '@/site.config';
+const currentPath = Astro.url.pathname;
+---
+
+<header>
+    <div class="navbar">
+        <a>{SITE.name}</a>
+
+        <nav>
+            {
+              NAV_LINKS.map((link) => {
+                const isActive = currentPath === link.href || currentPath.startsWith(`${link.href}/`);
+                return (
+                  <a
+                    href={link.href}
+                    aria-current={isActive ? 'page' : undefined}
+                    class:list={[
+                      'font-mono text-xs tracking-wide uppercase transition-colors',
+                      isActive ? 'text-signal' : 'text-ink-soft hover:text-ink',
+                    ]}
+                  >
+                    {link.label}
+                  </a>
+                );
+              })
+            }
+        </nav>
+    </div>
+</header>
