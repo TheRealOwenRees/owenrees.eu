@@ -1,4 +1,43 @@
+.navbar-container {
+    z-index: 40;
+    width: 100%;
+    padding-block: 1rem;
+    border-bottom: 1px solid var(--line);
+}
+
 .navbar {
     display: flex;
     justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+    min-height: 2.25rem;
+}
+
+.navbar__brand {
+    font-weight: 700;
+    text-decoration: none;
+    color: var(--ink);
+}
+
+.navbar__nav {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+}
+
+.navbar__link {
+    padding-block: 0.25rem;
+    color: var(--ink-soft);
+    text-decoration: none;
+    transition: color 150ms ease;
+}
+
+.navbar__link:hover {
+    color: var(--ink);
+}
+
+.navbar__link--active {
+    color: var(--ink);
+    font-weight: 600;
+    text-decoration: underline;
 }

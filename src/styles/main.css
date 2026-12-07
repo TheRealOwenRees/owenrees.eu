@@ -1,6 +1,8 @@
-@import 'base/_reset.css';
-@import 'helpers/_variables.css';
+@import 'base/_reset.css' layer(base);
+@import 'helpers/_variables.css' layer(base);
+@import 'typography/_fonts.css' layer(base);
 @import 'components/_navbar.css' layer(layout);
+@import 'components/_theme-toggle.css' layer(components);
 
 :root {
   color-scheme: light;
@@ -34,8 +36,12 @@
 
 @layer layout {
     body {
-        min-height: 100dvh;
         display: grid;
-        max-width: var(--max-layout-width)
+        grid-template-rows: auto 1fr;
+        align-content: start;
+        min-height: 100dvh;
+        width: 90dvw;
+        max-width: var(--max-layout-width);
+        place-self: center;
     }
 }

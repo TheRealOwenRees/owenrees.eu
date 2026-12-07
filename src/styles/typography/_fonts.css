@@ -1,0 +1,17 @@
+body {
+    font-family: var(--font-body);
+}
+
+h1,
+h2,
+h3,
+.navbar__brand {
+  font-family: var(--font-display);
+}
+
+code,
+pre,
+kbd,
+samp {
+  font-family: var(--font-mono);
+}

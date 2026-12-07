@@ -1,0 +1,55 @@
+.theme-toggle {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    flex-shrink: 0;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--ink-soft);
+    cursor: pointer;
+    transition: color 150ms ease, border-color 150ms ease, background-color 150ms ease;
+}
+
+.theme-toggle:hover {
+    border-color: var(--signal);
+    background: var(--surface);
+    color: var(--signal);
+}
+
+.theme-toggle:focus-visible {
+    outline: 2px solid var(--signal);
+    outline-offset: 2px;
+}
+
+/* Both icons share the same grid cell so they crossfade in place. */
+.theme-toggle__icon {
+    grid-area: 1 / 1;
+    width: 1rem;
+    height: 1rem;
+    transition: opacity 200ms ease, transform 300ms ease;
+}
+
+/* Light mode: sun visible, moon faded out. Dark mode reverses it. */
+.theme-toggle__icon--moon {
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.6);
+}
+
+.dark .theme-toggle__icon--sun {
+    opacity: 0;
+    transform: rotate(90deg) scale(0.6);
+}
+
+.dark .theme-toggle__icon--moon {
+    opacity: 1;
+    transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .theme-toggle__icon {
+        transition: none;
+    }
+}

@@ -1,6 +1,7 @@
 ---
 import MainLayout from '@layouts/MainLayout.astro'
+import { SITE } from '@/site.config';
 ---
-<MainLayout>
+<MainLayout title={SITE.name}>
     <h1>Astro Innit</h1>
 </MainLayout>

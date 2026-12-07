@@ -1,20 +1,23 @@
 export const SITE = {
-  name: 'John Doe',
+  name: 'Owen Rees',
+  brandName: '~/owenrees.eu',
   role: 'Product design & frontend engineering',
-  email: 'johndoe@example.com',
-  tagline: 'I design and build interfaces that hold up under real use.',
+  email: 'owen@owenrees.eu',
+  tagline: 'Web application engineering & accessibility auditing.',
   description:
-    'Portfolio of John Doe — product design and frontend engineering, with an emphasis on speed, clarity, and the details most people skip.',
-  status: 'Currently building at Studio Co · open to new work, Q3 2026',
+    'Portfolio of Owen Rees — web application engineering, with an emphasis on speed, accessibilty, and the details most people skip.',
+  status: 'Accepting new clients for',
   social: [
     { label: 'GitHub', href: 'https://github.com/your-username' },
-    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/your-username' },
-    { label: 'X', href: 'https://x.com/your-username' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/your-username' }
   ],
   locale: 'en',
 } as const;
 
 export const NAV_LINKS = [
+  { label: 'Work', href: '/work' },
   { label: 'Blog', href: '/blog' },
+  { label: 'About', href: '/about' },
+  { label: 'Resume', href: '/resume' },
   { label: 'Contact', href: '/contact' },
 ] as const;

@@ -1,13 +1,14 @@
 ---
+import ThemeToggle from './ThemeToggle.astro';
 import { SITE, NAV_LINKS } from '@/site.config';
 const currentPath = Astro.url.pathname;
 ---
 
-<header>
+<header class="navbar-container">
     <div class="navbar">
-        <a>{SITE.name}</a>
+        <a class="navbar__brand" href="/">{SITE.brandName || SITE.name}</a>
 
-        <nav>
+        <nav class="navbar__nav">
             {
               NAV_LINKS.map((link) => {
                 const isActive = currentPath === link.href || currentPath.startsWith(`${link.href}/`);
@@ -15,16 +16,14 @@ const currentPath = Astro.url.pathname;
                   <a
                     href={link.href}
                     aria-current={isActive ? 'page' : undefined}
-                    class:list={[
-                      'font-mono text-xs tracking-wide uppercase transition-colors',
-                      isActive ? 'text-signal' : 'text-ink-soft hover:text-ink',
-                    ]}
+                    class:list={['navbar__link', { 'navbar__link--active': isActive }]}
                   >
                     {link.label}
                   </a>
                 );
               })
             }
+            <ThemeToggle />
         </nav>
     </div>
 </header>
