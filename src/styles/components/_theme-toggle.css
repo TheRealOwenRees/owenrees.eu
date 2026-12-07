@@ -14,13 +14,13 @@
 }
 
 .theme-toggle:hover {
-    border-color: var(--signal);
+    border-color: var(--ink-soft);
     background: var(--surface);
-    color: var(--signal);
+    color: var(--ink);
 }
 
 .theme-toggle:focus-visible {
-    outline: 2px solid var(--signal);
+    outline: 2px solid var(--ink);
     outline-offset: 2px;
 }
 

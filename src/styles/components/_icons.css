@@ -1,7 +1,18 @@
 .social-icon {
+    display: inline-flex;
+    padding: 0.35rem;
+    margin: -0.35rem;
     color: var(--ink-soft);
     transition: color 300ms ease;
     &:hover {
         color: var(--ink)
+    }
+}
+
+/* Social links live in the footer on small screens. Declared in this layer so
+   it beats the base display above. */
+@media (max-width: 720px) {
+    .navbar__nav .social-icon {
+        display: none;
     }
 }

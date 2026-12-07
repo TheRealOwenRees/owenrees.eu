@@ -1,9 +1,12 @@
 @import 'base/_reset.css' layer(base);
+@import 'base/_accessibility.css' layer(base);
 @import 'helpers/_variables.css' layer(base);
 @import 'typography/_fonts.css' layer(base);
 @import 'components/_navbar.css' layer(layout);
 @import 'layouts/_hero.css' layer(layout);
+@import 'layouts/_home.css' layer(layout);
 @import 'components/_footer.css' layer(layout);
+@import 'components/_buttons.css' layer(components);
 @import 'components/_icons.css' layer(components);
 @import 'components/_theme-toggle.css' layer(components);
 
@@ -41,11 +44,22 @@
 @layer layout {
     body {
         display: grid;
-        grid-template-rows: auto 1fr;
+        grid-template-rows: auto 1fr auto;
         align-content: start;
         min-height: 100dvh;
-        width: 90dvw;
+        width: 100%;
         max-width: var(--max-layout-width);
-        place-self: center;
+        margin-inline: auto;
+    }
+
+    .page {
+        min-width: 0;
+        padding-inline: var(--gutter);
+    }
+
+    /* The skip target is a landmark, not a control. A page-wide focus ring
+       reads as a broken border; the viewport scroll still confirms the jump. */
+    .page:focus {
+        outline: none;
     }
 }

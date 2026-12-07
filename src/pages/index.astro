@@ -1,27 +1,169 @@
 ---
-import MainLayout from '@layouts/MainLayout.astro'
+import MainLayout from '@layouts/MainLayout.astro';
+import SectionHeader from '@components/SectionHeader.astro';
+import WorkRow from '@components/WorkRow.astro';
+import PostRow from '@components/PostRow.astro';
+import CopyEmail from '@components/CopyEmail.astro';
 import { SITE } from '@/site.config';
+import { PROJECTS } from '@/data/projects';
+import { POSTS } from '@/data/posts';
 
-const now = new Date()
-const month = now.getMonth()
-const year = now.getFullYear()
+const now = new Date();
+const month = now.getMonth();
+const year = now.getFullYear();
 
-const currentQuarter = Math.floor(month / 3) + 1 // 1..4
+const currentQuarter = Math.floor(month / 3) + 1; // 1..4
 
-const targetQuarterIndex = currentQuarter - 1 + 2
-const targetQuarter = (targetQuarterIndex % 4) + 1
-const targetYear = year + Math.floor(targetQuarterIndex / 4)
-const workDate = `Q${targetQuarter} ${targetYear}`
+// The next available quarter, rolling the year over after Q4.
+const targetQuarter = (currentQuarter % 4) + 1;
+const targetYear = year + (currentQuarter === 4 ? 1 : 0);
+const workDate = `Q${targetQuarter} ${targetYear}`;
+
+const featuredProjects = PROJECTS.filter((project) => project.featured).slice(0, 3);
+const latestPosts = POSTS.slice(0, 3);
 ---
-<MainLayout title={SITE.name}>
-    <section class="hero">
-        <p class="hero__status">
-            <span class="hero__status__point" aria-hidden="true" />
-            {SITE.status} {workDate}
+
+<MainLayout title={`${SITE.name} — ${SITE.role}`}>
+  <section class="hero">
+    <p class="hero__status">
+      <span class="hero__status__point" aria-hidden="true"></span>
+      {SITE.status} {workDate}
+    </p>
+
+    <h1 class="hero__title">
+      I build web applications that are <em>fast, accessible, and built to last</em>.
+    </h1>
+
+    <p class="hero__lead">
+      Product design and frontend engineering for small teams — from the first interface sketch to
+      the accessibility review before launch.
+    </p>
+
+    <div class="hero__actions">
+      <a class="button" href="#work">
+        See selected work
+        <span class="button__arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="text-link" href={`mailto:${SITE.email}`}>Email me</a>
+    </div>
+
+    <ul class="hero__meta" role="list">
+      <li>{SITE.location}</li>
+      <li>{SITE.timezone}</li>
+      <li>{SITE.stack}</li>
+    </ul>
+  </section>
+
+  <section class="home-section" id="work">
+    <SectionHeader index="01" title="Selected work" href="/work" linkLabel="All work" />
+
+    <ul class="work-list" role="list">
+      {featuredProjects.map((project, i) => <WorkRow project={project} position={i + 1} />)}
+    </ul>
+  </section>
+
+  <section class="home-section">
+    <SectionHeader index="02" title="What I do" />
+
+    <ul class="services" role="list">
+      <li class="service">
+        <h3 class="service__title">Application engineering</h3>
+        <p class="service__copy">
+          Astro, React, and TypeScript — performance budgets, CI, and code that is still
+          maintainable in two years.
         </p>
+        <p class="service__for">Best for teams shipping a new product, or rescuing an old one.</p>
+      </li>
 
-        <h1 class="hero__title">{SITE.tagline}</h1>
+      <li class="service">
+        <h3 class="service__title">Accessibility auditing</h3>
+        <p class="service__copy">
+          WCAG 2.2 AA audits, manual testing with real assistive technology, and a prioritised
+          remediation plan.
+        </p>
+        <p class="service__for">
+          Best for products with a compliance deadline — or an audit that keeps finding the same
+          issues.
+        </p>
+      </li>
 
-        <h2 class="hero__subtitle">{SITE.role} — based on the work below, not a list of buzzwords.</h2>
-    </section>
+      <li class="service">
+        <h3 class="service__title">Design systems</h3>
+        <p class="service__copy">
+          Tokens, components, and documentation that keep design and engineering speaking the same
+          language.
+        </p>
+        <p class="service__for">Best for teams outgrowing ad-hoc components.</p>
+      </li>
+    </ul>
+  </section>
+
+  <section class="home-section">
+    <SectionHeader index="03" title="About" href="/about" linkLabel="More about me" />
+
+    <div class="about">
+      <div class="about__bio">
+        <p>
+          I'm Owen, a product designer and frontend engineer based in {SITE.location}. I care
+          about the unglamorous parts of the web: load times, keyboard support, and the error
+          states most people skip.
+        </p>
+        <p>
+          I work with small teams to ship web applications that are fast, accessible, and easy to
+          maintain — from the first design token to the final production audit.
+        </p>
+      </div>
+
+      <dl class="about__facts">
+        <div class="about__fact">
+          <dt>Based</dt>
+          <dd>Angers, France</dd>
+        </div>
+        <div class="about__fact">
+          <dt>Working</dt>
+          <dd>{SITE.timezone} · remote</dd>
+        </div>
+        <div class="about__fact">
+          <dt>Focus</dt>
+          <dd>Performance, accessibility, design systems</dd>
+        </div>
+        <div class="about__fact">
+          <dt>Status</dt>
+          <dd>{SITE.status} {workDate}</dd>
+        </div>
+      </dl>
+    </div>
+
+    <a class="text-link" href="/resume">
+      Read the résumé
+      <span aria-hidden="true">→</span>
+    </a>
+  </section>
+
+  <section class="home-section">
+    <SectionHeader index="04" title="Writing" href="/blog" linkLabel="All writing" />
+
+    <ul class="post-list" role="list">
+      {latestPosts.map((post) => <PostRow post={post} />)}
+    </ul>
+  </section>
+
+  <section class="contact">
+    <p class="contact__index">
+      <span aria-hidden="true">05</span>
+      / Contact
+    </p>
+
+    <h2 class="contact__title">Have something that needs to work for everyone?</h2>
+
+    <p class="contact__lead">
+      Tell me what you're building and where it's getting stuck. I'll reply with an honest answer
+      about whether I can help.
+    </p>
+
+    <div class="contact__actions">
+      <CopyEmail email={SITE.email} />
+      <p class="contact__note">Replies within two working days.</p>
+    </div>
+  </section>
 </MainLayout>

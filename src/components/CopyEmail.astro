@@ -1,0 +1,105 @@
+---
+interface Props {
+  email: string;
+}
+
+const { email } = Astro.props;
+const emailId = 'contact-email';
+---
+
+<div class="copy-email">
+  <a class="copy-email__address" id={emailId} href={`mailto:${email}`}>{email}</a>
+
+  <span class="copy-email__copy">
+    <button
+      type="button"
+      class="copy-email__button"
+      command="--copy"
+      commandfor={emailId}
+      aria-label={`Copy email address ${email}`}
+    >
+      Copy
+    </button>
+    <span class="copy-email__tip" role="status"></span>
+  </span>
+</div>
+
+<script>
+  const d = document.documentElement;
+
+  if (!d.dataset.copyEmailBound) {
+    d.dataset.copyEmailBound = 'true';
+
+    const timers = new WeakMap();
+    let lastMessage = '';
+
+    function report(button, ok) {
+      const tip = button.parentElement?.querySelector('[role="status"]');
+      if (!tip) return;
+
+      clearTimeout(timers.get(button));
+      button.removeAttribute('data-copied');
+      button.removeAttribute('data-failed');
+
+      let message = ok ? 'Copied' : 'Copy failed';
+      // VoiceOver skips a message identical to the previous one, even after
+      // the region has been emptied. A trailing no-break space makes it differ.
+      if (message === lastMessage) message += '\u00A0';
+      lastMessage = message;
+
+      tip.textContent = '';
+      button.setAttribute(ok ? 'data-copied' : 'data-failed', '');
+
+      requestAnimationFrame(() => {
+        tip.textContent = message;
+      });
+
+      timers.set(
+        button,
+        setTimeout(() => {
+          button.removeAttribute('data-copied');
+          button.removeAttribute('data-failed');
+          tip.textContent = '';
+        }, 2000)
+      );
+    }
+
+    async function copy(button, target) {
+      const text = target.innerText.trim();
+      if (!text) return;
+
+      try {
+        await navigator.clipboard.writeText(text);
+        report(button, true);
+      } catch {
+        report(button, false);
+      }
+    }
+
+    // Invoker Commands: supported natively without any per-button wiring.
+    document.addEventListener(
+      'command',
+      (event) => {
+        if (!event.command?.startsWith('--copy')) return;
+        if (event.source instanceof HTMLButtonElement && event.target instanceof HTMLElement) {
+          copy(event.source, event.target);
+        }
+      },
+      true
+    );
+
+    // Progressive enhancement for browsers without Invoker Commands. Register
+    // only one path so a click never copies twice.
+    if (!('CommandEvent' in window)) {
+      document.addEventListener('click', (event) => {
+        if (event.defaultPrevented || !(event.target instanceof Element)) return;
+
+        const button = event.target.closest('button[command^="--copy"]');
+        if (!(button instanceof HTMLButtonElement)) return;
+
+        const target = document.getElementById(button.getAttribute('commandfor') || '');
+        if (target) copy(button, target);
+      });
+    }
+  }
+</script>

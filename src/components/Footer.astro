@@ -8,8 +8,9 @@ const year = new Date().getFullYear();
     <div class="footer__links">
         {
             SITE.social.map((link) => (
-            <a href={link.href} class="footer__link" rel="me" target="_blank">
+            <a href={link.href} class="footer__link" rel="me noopener" target="_blank">
                 {link.label}
+                <span class="visually-hidden"> (opens in a new tab)</span>
             </a>
             ))
         }

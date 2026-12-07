@@ -2,6 +2,7 @@
     z-index: 40;
     width: 100%;
     padding-block: 1rem;
+    padding-inline: var(--gutter);
     border-bottom: 1px solid var(--line);
 }
 
@@ -29,6 +30,9 @@
 }
 
 .navbar__link {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 24px;
     padding-block: 0.25rem;
     color: var(--ink-soft);
     text-decoration: none;
@@ -42,4 +46,24 @@
     color: var(--ink);
     font-weight: 600;
     text-decoration: underline;
+    text-underline-offset: 0.35em;
+}
+
+@media (max-width: 720px) {
+    .navbar {
+        flex-wrap: wrap;
+        row-gap: 0.75rem;
+    }
+
+    .navbar__brand {
+        flex: 1 0 100%;
+    }
+
+    .navbar__nav {
+        width: 100%;
+        justify-content: space-between;
+        gap: 0.75rem;
+        font-size: 0.72rem;
+    }
+
 }

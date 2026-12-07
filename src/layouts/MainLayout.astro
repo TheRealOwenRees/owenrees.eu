@@ -20,6 +20,7 @@ const fullTitle = pageTitle?.includes(SITE.name)
 
 const description = pageDescription || SITE.description;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const ogImageURL = image && Astro.site ? new URL(image, Astro.site) : undefined;
 ---
 <html lang="en">
 	<head>
@@ -28,9 +29,22 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 		<meta charset="utf-8" />
 		<meta name="title" content={fullTitle} />
 		<meta name="description" content={description} />
-		<meta name="viewport" content="width=device-width" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="author" content={SITE.name} />
 		<meta name="robots" content="index, follow" />
+
+		<meta property="og:type" content="website" />
+		<meta property="og:site_name" content={SITE.name} />
+		<meta property="og:title" content={fullTitle} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={canonicalURL} />
+		{ogImageURL && <meta property="og:image" content={ogImageURL} />}
+		<meta name="twitter:card" content={ogImageURL ? 'summary_large_image' : 'summary'} />
+		<meta name="twitter:title" content={fullTitle} />
+		<meta name="twitter:description" content={description} />
+
+		<meta name="theme-color" content="#f7f6f3" media="(prefers-color-scheme: light)" />
+		<meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)" />
 
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" href="/favicon.ico" />
@@ -62,8 +76,9 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 		<ClientRouter />
 	</head>
 	<body>
+		<a class="skip-link" href="#main">Skip to main content</a>
 	    <Header />
-		<main class="page">
+		<main class="page" id="main" tabindex="-1">
 			<slot />
 		</main>
 		<Footer />

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://owenrees.eu/sitemap-index.xml
