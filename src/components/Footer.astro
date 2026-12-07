@@ -1,0 +1,18 @@
+---
+import { SITE } from '@/site.config';
+const year = new Date().getFullYear();
+---
+<footer class="footer">
+    <p>© {year} {SITE.name}.</p>
+
+    <div class="footer__links">
+        {
+            SITE.social.map((link) => (
+            <a href={link.href} class="footer__link" rel="me" target="_blank">
+                {link.label}
+            </a>
+            ))
+        }
+        <a href="#top" class="footer__link">Top ↑</a>
+    </div>
+</footer>

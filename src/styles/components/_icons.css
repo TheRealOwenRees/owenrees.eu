@@ -1,0 +1,7 @@
+.social-icon {
+    color: var(--ink-soft);
+    transition: color 300ms ease;
+    &:hover {
+        color: var(--ink)
+    }
+}

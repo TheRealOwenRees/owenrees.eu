@@ -1,6 +1,7 @@
 ---
 import '@styles/main.css'
-import Header from '@components/Header.astro'
+import Header from '@components/Header.astro';
+import Footer from '@components/Footer.astro';
 import { SITE } from '@/site.config';
 import { ClientRouter } from 'astro:transitions';
 import { Font } from 'astro:assets';
@@ -65,5 +66,6 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 		<main class="page">
 			<slot />
 		</main>
+		<Footer />
 	</body>
 </html>

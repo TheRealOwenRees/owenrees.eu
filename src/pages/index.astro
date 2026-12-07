@@ -1,7 +1,27 @@
 ---
 import MainLayout from '@layouts/MainLayout.astro'
 import { SITE } from '@/site.config';
+
+const now = new Date()
+const month = now.getMonth()
+const year = now.getFullYear()
+
+const currentQuarter = Math.floor(month / 3) + 1 // 1..4
+
+const targetQuarterIndex = currentQuarter - 1 + 2
+const targetQuarter = (targetQuarterIndex % 4) + 1
+const targetYear = year + Math.floor(targetQuarterIndex / 4)
+const workDate = `Q${targetQuarter} ${targetYear}`
 ---
 <MainLayout title={SITE.name}>
-    <h1>Astro Innit</h1>
+    <section class="hero">
+        <p class="hero__status">
+            <span class="hero__status__point" aria-hidden="true" />
+            {SITE.status} {workDate}
+        </p>
+
+        <h1 class="hero__title">{SITE.tagline}</h1>
+
+        <h2 class="hero__subtitle">{SITE.role} — based on the work below, not a list of buzzwords.</h2>
+    </section>
 </MainLayout>

@@ -2,7 +2,11 @@
 @import 'helpers/_variables.css' layer(base);
 @import 'typography/_fonts.css' layer(base);
 @import 'components/_navbar.css' layer(layout);
+@import 'layouts/_hero.css' layer(layout);
+@import 'components/_footer.css' layer(layout);
+@import 'components/_icons.css' layer(components);
 @import 'components/_theme-toggle.css' layer(components);
+
 
 :root {
   color-scheme: light;
@@ -10,7 +14,7 @@
   --paper: #f7f6f3; /* page background */
   --ink: #15161b; /* primary text */
   --ink-soft: #5b5d66; /* secondary text */
-  --signal: #3d3dff; /* the one accent color */
+  --signal: #ff7a2f; /* accent colour */
   --line: #e4e2dc; /* borders, rules */
   --surface: #efeeea; /* cards, raised panels */
 }
@@ -21,7 +25,7 @@
   --paper: #101114;
   --ink: #f2f1ed;
   --ink-soft: #9a9ca6;
-  --signal: #7b7bff;
+  --signal: #ff7a2f;
   --line: #26272c;
   --surface: #1a1b20;
 }
