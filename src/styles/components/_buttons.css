@@ -52,6 +52,15 @@
     text-decoration-color: var(--ink);
 }
 
+/* Triggers that open the contact dialog reuse the link styling. */
+button.text-link {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+}
+
 .text-link span {
     transition: translate 150ms ease;
 }

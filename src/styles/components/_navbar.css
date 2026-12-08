@@ -49,6 +49,15 @@
     text-underline-offset: 0.35em;
 }
 
+/* The contact trigger is a button so it can open the native dialog. */
+button.navbar__link {
+    padding: 0.25rem 0;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    cursor: pointer;
+}
+
 @media (max-width: 720px) {
     .navbar {
         flex-wrap: wrap;

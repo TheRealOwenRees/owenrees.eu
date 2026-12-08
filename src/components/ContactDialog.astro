@@ -1,0 +1,155 @@
+---
+import CopyEmail from './CopyEmail.astro';
+import { SITE } from '@/site.config';
+
+const dialogId = 'contact-dialog';
+---
+
+<dialog
+  class="contact-dialog"
+  id={dialogId}
+  aria-labelledby="contact-dialog-title"
+  data-mailto={`mailto:${SITE.email}`}
+>
+  <header class="contact-dialog__head">
+    <h1 class="contact-dialog__title" id="contact-dialog-title">New message</h1>
+    <p class="contact-dialog__to">to owenrees.eu</p>
+    <button
+      type="button"
+      class="contact-dialog__close"
+      command="close"
+      commandfor={dialogId}
+      aria-label="Close message window"
+    >
+      <span aria-hidden="true">&times;</span>
+    </button>
+  </header>
+
+  <form class="contact-dialog__form" id="contact-form">
+    <div class="contact-dialog__row contact-dialog__row--to">
+      <span class="contact-dialog__label" aria-hidden="true">To</span>
+      <CopyEmail email={SITE.email} id="contact-dialog-email" />
+    </div>
+
+    <div class="contact-dialog__row">
+      <label class="contact-dialog__label" for="contact-dialog-from">From</label>
+      <input
+        id="contact-dialog-from"
+        name="email"
+        type="email"
+        autocomplete="email"
+        placeholder="you@example.com"
+        required
+        autofocus
+      />
+    </div>
+
+    <div class="contact-dialog__row">
+      <label class="contact-dialog__label" for="contact-dialog-subject">Subject</label>
+      <input
+        id="contact-dialog-subject"
+        name="subject"
+        type="text"
+        maxlength="120"
+        autocomplete="off"
+        placeholder="optional"
+      />
+    </div>
+
+    <div class="contact-dialog__row contact-dialog__row--body">
+      <label class="contact-dialog__label" for="contact-dialog-message">Message</label>
+      <textarea
+        id="contact-dialog-message"
+        name="message"
+        rows="6"
+        maxlength="1500"
+        placeholder="What are you building, and where is it getting stuck?"
+        required
+      ></textarea>
+    </div>
+
+    <footer class="contact-dialog__foot">
+      <span class="contact-dialog__dot" aria-hidden="true"></span>
+      <p class="contact-dialog__status" role="status" data-contact-status>ready</p>
+      <button type="submit" class="contact-dialog__send">
+        Send <span aria-hidden="true">&rarr;</span>
+      </button>
+    </footer>
+  </form>
+</dialog>
+
+<script>
+  const d = document.documentElement;
+
+  if (!d.dataset.contactDialogBound) {
+    d.dataset.contactDialogBound = 'true';
+
+    // Swap this function when a delivery backend is chosen. Everything else
+    // (markup, validation, status region) stays the same.
+    function deliver(form: HTMLFormElement) {
+      const data = new FormData(form);
+      const email = String(data.get('email') || '').trim();
+      const subject = String(data.get('subject') || '').trim();
+      const message = String(data.get('message') || '').trim();
+
+      // mailto bodies are limited by some clients, hence the textarea maxlength.
+      const params = new URLSearchParams({
+        subject: subject || 'Website enquiry',
+        body: `${message}\n\n${email}`,
+      });
+
+      const base = form.closest('dialog')?.dataset.mailto;
+      if (!base) return null;
+
+      // URLSearchParams uses "+" for spaces, which mail clients do not decode.
+      window.location.href = `${base}?${params.toString().replaceAll('+', '%20')}`;
+      return 'opening your mail app\xA0…';
+    }
+
+    // Delegated so it survives view-transition navigations, which replace the
+    // dialog element without re-running this module.
+    document.addEventListener('submit', (event) => {
+      const form = event.target;
+      if (!(form instanceof HTMLFormElement) || form.id !== 'contact-form') return;
+
+      event.preventDefault();
+
+      const status = form.querySelector('[data-contact-status]');
+      const message = deliver(form);
+      if (status && message) status.textContent = message;
+    });
+
+    document.addEventListener('click', (event) => {
+      if (!(event.target instanceof Element)) return;
+
+      const trigger = event.target.closest('button[command="show-modal"]');
+      if (!trigger) return;
+
+      const dialog = document.getElementById(trigger.getAttribute('commandfor') || '');
+      const status = dialog?.querySelector('[data-contact-status]');
+      if (status) status.textContent = 'ready';
+    });
+
+    // Progressive enhancement for browsers without Invoker Commands.
+    if (!('commandForElement' in HTMLButtonElement.prototype)) {
+      document.addEventListener('click', (event) => {
+        if (event.defaultPrevented || !(event.target instanceof Element)) return;
+
+        const button = event.target.closest('button[command]');
+        if (!(button instanceof HTMLButtonElement)) return;
+
+        const dialog = document.getElementById(button.getAttribute('commandfor') || '');
+        if (!(dialog instanceof HTMLDialogElement)) return;
+
+        const command = button.getAttribute('command');
+        if (command === 'show-modal') {
+          event.preventDefault();
+          dialog.showModal();
+        } else if (command === 'close') {
+          event.preventDefault();
+          dialog.close();
+        }
+      });
+    }
+  }
+</script>

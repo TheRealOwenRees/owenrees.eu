@@ -9,6 +9,7 @@
 @import 'components/_buttons.css' layer(components);
 @import 'components/_icons.css' layer(components);
 @import 'components/_theme-toggle.css' layer(components);
+@import 'components/_contact-dialog.css' layer(components);
 
 
 :root {
@@ -18,6 +19,7 @@
   --ink: #15161b; /* primary text */
   --ink-soft: #5b5d66; /* secondary text */
   --signal: #ff7a2f; /* accent colour */
+  --signal-ink: #a84300; /* accent text — 4.5:1 on paper/surface */
   --line: #e4e2dc; /* borders, rules */
   --surface: #efeeea; /* cards, raised panels */
 }
@@ -29,6 +31,7 @@
   --ink: #f2f1ed;
   --ink-soft: #9a9ca6;
   --signal: #ff7a2f;
+  --signal-ink: #ff7a2f;
   --line: #26272c;
   --surface: #1a1b20;
 }

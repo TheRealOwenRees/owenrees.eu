@@ -23,6 +23,15 @@ const currentPath = Astro.url.pathname;
                 );
               })
             }
+            <button
+                type="button"
+                class="navbar__link"
+                command="show-modal"
+                commandfor="contact-dialog"
+                aria-haspopup="dialog"
+            >
+                Contact
+            </button>
             <a
                 href={SITE.social[1].href}
                 target="_blank"

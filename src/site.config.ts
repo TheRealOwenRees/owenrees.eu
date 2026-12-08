@@ -22,5 +22,4 @@ export const NAV_LINKS = [
   { label: 'About', href: '/about' },
   { label: 'Writing', href: '/blog' },
   { label: 'Resume', href: '/resume' },
-  { label: 'Contact', href: '/contact' },
 ] as const;

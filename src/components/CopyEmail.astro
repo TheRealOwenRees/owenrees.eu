@@ -1,10 +1,11 @@
 ---
 interface Props {
   email: string;
+  id?: string;
 }
 
-const { email } = Astro.props;
-const emailId = 'contact-email';
+const { email, id = 'contact-email' } = Astro.props;
+const emailId = id;
 ---
 
 <div class="copy-email">

@@ -6,6 +6,7 @@ const year = new Date().getFullYear();
     <p>© {year} {SITE.name}.</p>
 
     <div class="footer__links">
+        <a href={`mailto:${SITE.email}`} class="footer__link">{SITE.email}</a>
         {
             SITE.social.map((link) => (
             <a href={link.href} class="footer__link" rel="me noopener" target="_blank">
