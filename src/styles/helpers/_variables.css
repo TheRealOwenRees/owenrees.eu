@@ -1,11 +1,11 @@
 :root {
-    --max-layout-width: 1080px;
+  --max-layout-width: 1080px;
 
-    --font-display: var(--ff-display), Georgia, serif;
-    --font-body: var(--ff-body), system-ui, sans-serif;
-    --font-mono: var(--ff-mono), ui-monospace, monospace;
+  --font-display: var(--ff-display), Georgia, serif;
+  --font-body: var(--ff-body), system-ui, sans-serif;
+  --font-mono: var(--ff-mono), ui-monospace, monospace;
 
-    --gutter: clamp(1.25rem, 5vw, 2rem);
-    --section-space: clamp(3rem, 7vw, 5rem);
-    --measure: 52ch;
+  --gutter: clamp(1.25rem, 5vw, 2rem);
+  --section-space: clamp(3rem, 7vw, 5rem);
+  --measure: 52ch;
 }

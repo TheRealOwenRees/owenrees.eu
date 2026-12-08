@@ -1,30 +1,30 @@
 .social-icon {
-    display: inline-flex;
-    padding: 0.35rem;
-    margin: -0.35rem;
-    color: var(--ink-soft);
-    transition: color 300ms ease;
-    &:hover {
-        color: var(--ink)
-    }
+  display: inline-flex;
+  padding: 0.35rem;
+  margin: -0.35rem;
+  color: var(--ink-soft);
+  transition: color 300ms ease;
+  &:hover {
+    color: var(--ink);
+  }
 }
 
 /* The email icon is a button so it can open the contact dialog. */
 button.social-icon {
-    border: 0;
-    background: transparent;
-    cursor: pointer;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
 }
 
 /* Social links live in the footer on small screens. Declared in this layer so
    it beats the base display above. The email icon stays: it is the only way to
    reach the contact dialog from the header on a phone. */
 @media (max-width: 720px) {
-    .navbar__nav .social-icon {
-        display: none;
-    }
+  .navbar__nav .social-icon {
+    display: none;
+  }
 
-    .navbar__nav .social-icon--contact {
-        display: inline-flex;
-    }
+  .navbar__nav .social-icon--contact {
+    display: inline-flex;
+  }
 }

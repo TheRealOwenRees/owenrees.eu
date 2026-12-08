@@ -10,21 +10,21 @@ export interface Post {
 
 export const POSTS: Post[] = [
   {
-    date: '2026-11-18',
-    title: 'Designing focus states people actually notice',
-    readingTime: '6 min read',
-    href: '/blog',
+    date: "2026-11-18",
+    title: "Designing focus states people actually notice",
+    readingTime: "6 min read",
+    href: "/blog",
   },
   {
-    date: '2026-09-03',
-    title: 'Shipping less JavaScript on purpose',
-    readingTime: '8 min read',
-    href: '/blog',
+    date: "2026-09-03",
+    title: "Shipping less JavaScript on purpose",
+    readingTime: "8 min read",
+    href: "/blog",
   },
   {
-    date: '2026-07-21',
-    title: 'What an accessibility audit is really for',
-    readingTime: '5 min read',
-    href: '/blog',
+    date: "2026-07-21",
+    title: "What an accessibility audit is really for",
+    readingTime: "5 min read",
+    href: "/blog",
   },
 ];

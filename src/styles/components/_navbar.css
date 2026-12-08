@@ -1,70 +1,68 @@
 .navbar-container {
-    z-index: 40;
-    width: 100%;
-    padding-block: 1rem;
-    padding-inline: var(--gutter);
-    border-bottom: 1px solid var(--line);
+  z-index: 40;
+  width: 100%;
+  padding-block: 1rem;
+  padding-inline: var(--gutter);
+  border-bottom: 1px solid var(--line);
 }
 
 .navbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 1.5rem;
-    min-height: 2.25rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+  min-height: 2.25rem;
 }
 
 .navbar__brand {
-    font-weight: 700;
-    font-family: var(--font-display);
-    text-decoration: none;
-    color: var(--ink);
+  font-weight: 700;
+  font-family: var(--font-display);
+  text-decoration: none;
+  color: var(--ink);
 }
 
 .navbar__nav {
-    display: flex;
-    gap: 1.5rem;
-    align-items: center;
-    font-family: var(--font-mono);
-    font-size: 0.8rem;
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
 }
 
 .navbar__link {
-    display: inline-flex;
-    align-items: center;
-    min-block-size: 24px;
-    padding-block: 0.25rem;
-    color: var(--ink-soft);
-    text-decoration: none;
-    transition: color 300ms ease;
-    &:hover {
-        color: var(--ink);
-    }
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 24px;
+  padding-block: 0.25rem;
+  color: var(--ink-soft);
+  text-decoration: none;
+  transition: color 300ms ease;
+  &:hover {
+    color: var(--ink);
+  }
 }
 
 .navbar__link--active {
-    color: var(--ink);
-    font-weight: 600;
-    text-decoration: underline;
-    text-underline-offset: 0.35em;
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.35em;
 }
 
-
 @media (max-width: 720px) {
-    .navbar {
-        flex-wrap: wrap;
-        row-gap: 0.75rem;
-    }
+  .navbar {
+    flex-wrap: wrap;
+    row-gap: 0.75rem;
+  }
 
-    .navbar__brand {
-        flex: 1 0 100%;
-    }
+  .navbar__brand {
+    flex: 1 0 100%;
+  }
 
-    .navbar__nav {
-        width: 100%;
-        justify-content: space-between;
-        gap: 0.75rem;
-        font-size: 0.72rem;
-    }
-
+  .navbar__nav {
+    width: 100%;
+    justify-content: space-between;
+    gap: 0.75rem;
+    font-size: 0.72rem;
+  }
 }

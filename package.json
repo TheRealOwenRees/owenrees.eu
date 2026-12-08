@@ -1,10 +1,7 @@
 {
   "name": "owenrees.eu",
-  "type": "module",
   "version": "0.0.1",
-  "engines": {
-    "node": ">=22.23.4"
-  },
+  "type": "module",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
@@ -22,5 +19,8 @@
   "devDependencies": {
     "oxfmt": "^0.82.0",
     "oxlint": "^1.97.0"
+  },
+  "engines": {
+    "node": ">=22.23.4"
   }
 }

@@ -4,204 +4,204 @@
    -------------------------------------------------------------------------- */
 
 .contact-dialog {
-    /* The global reset sets `* { margin: 0 }`, which otherwise beats the UA's
+  /* The global reset sets `* { margin: 0 }`, which otherwise beats the UA's
        `margin: auto` and pins the dialog to the top-left corner. */
-    margin: auto;
-    width: min(34rem, calc(100vw - 2 * var(--gutter)));
-    max-block-size: min(90dvh, 44rem);
-    padding: 0;
-    border: 1px solid var(--line);
-    background-color: var(--surface);
-    color: var(--ink);
-    box-shadow: 0 1.5rem 4rem rgb(0 0 0 / 0.25);
+  margin: auto;
+  width: min(34rem, calc(100vw - 2 * var(--gutter)));
+  max-block-size: min(90dvh, 44rem);
+  padding: 0;
+  border: 1px solid var(--line);
+  background-color: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 1.5rem 4rem rgb(0 0 0 / 0.25);
 }
 
 /* Keep scroll gestures over the dialog or backdrop from chaining to the page.
    ::backdrop is not a scroll container unless overflow is set. */
 .contact-dialog:modal {
-    overscroll-behavior: contain;
+  overscroll-behavior: contain;
 }
 
 .contact-dialog::backdrop {
-    overflow: hidden;
-    overscroll-behavior: contain;
-    background-color: rgb(0 0 0 / 0.55);
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgb(0 0 0 / 0.55);
 }
 
 @media (prefers-reduced-motion: no-preference) {
-    .contact-dialog {
-        transition:
-            opacity 180ms ease-out,
-            translate 180ms ease-out;
-    }
+  .contact-dialog {
+    transition:
+      opacity 180ms ease-out,
+      translate 180ms ease-out;
+  }
 
-    .contact-dialog[open] {
-        opacity: 1;
-        translate: 0 0;
+  .contact-dialog[open] {
+    opacity: 1;
+    translate: 0 0;
 
-        @starting-style {
-            opacity: 0;
-            translate: 0 0.75rem;
-        }
+    @starting-style {
+      opacity: 0;
+      translate: 0 0.75rem;
     }
+  }
 }
 
 /* Compose header ---------------------------------------------------------- */
 
 .contact-dialog__head {
-    position: sticky;
-    inset-block-start: 0;
-    z-index: 1;
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    padding: 0.75rem 1rem;
-    border-bottom: 1px solid var(--line);
-    background-color: var(--surface);
-    color: var(--ink-soft);
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--line);
+  background-color: var(--surface);
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .contact-dialog__title {
-    font: inherit;
-    font-weight: 700;
+  font: inherit;
+  font-weight: 700;
 }
 
 .contact-dialog__to {
-    margin-inline-start: auto;
-    color: var(--signal-ink);
+  margin-inline-start: auto;
+  color: var(--signal-ink);
 }
 
 .contact-dialog__close {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    inline-size: 24px;
-    block-size: 24px;
-    margin-inline-start: 0.25rem;
-    padding: 0;
-    border: 0;
-    background: transparent;
-    color: var(--ink-soft);
-    font-size: 1.25rem;
-    line-height: 1;
-    cursor: pointer;
-    transition: color 150ms ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 24px;
+  block-size: 24px;
+  margin-inline-start: 0.25rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink-soft);
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: color 150ms ease;
 }
 
 .contact-dialog__close:hover {
-    color: var(--ink);
+  color: var(--ink);
 }
 
 /* Fields ------------------------------------------------------------------ */
 
 .contact-dialog__row {
-    display: grid;
-    grid-template-columns: 4.5rem minmax(0, 1fr);
-    align-items: baseline;
-    gap: 0.75rem;
-    padding: 0.85rem 1rem;
-    border-bottom: 1px dashed var(--line);
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  border-bottom: 1px dashed var(--line);
 }
 
 .contact-dialog__label {
-    color: var(--ink-soft);
-    font-family: var(--font-mono);
-    font-size: 0.65rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .contact-dialog__row:focus-within .contact-dialog__label {
-    color: var(--signal-ink);
+  color: var(--signal-ink);
 }
 
 .contact-dialog__row input,
 .contact-dialog__row textarea {
-    width: 100%;
-    padding: 0;
-    border: 0;
-    background: transparent;
-    color: var(--ink);
-    caret-color: var(--signal-ink);
-    font-size: 1rem;
-    resize: none;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  caret-color: var(--signal-ink);
+  font-size: 1rem;
+  resize: none;
 }
 
 .contact-dialog__row textarea {
-    min-block-size: 8rem;
-    max-block-size: 40dvh;
-    resize: vertical;
+  min-block-size: 8rem;
+  max-block-size: 40dvh;
+  resize: vertical;
 }
 
 .contact-dialog__row input::placeholder,
 .contact-dialog__row textarea::placeholder {
-    color: var(--ink-soft);
-    opacity: 0.7;
+  color: var(--ink-soft);
+  opacity: 0.7;
 }
 
 /* The shared copy-email component is sized for the home page; calm it down
    inside the compose window. */
 .contact-dialog__row--to .copy-email__address {
-    font-family: var(--font-body);
-    font-size: 0.95rem;
-    text-underline-offset: 3px;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  text-underline-offset: 3px;
 }
 
 /* Footer ------------------------------------------------------------------ */
 
 .contact-dialog__foot {
-    position: sticky;
-    inset-block-end: 0;
-    z-index: 1;
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-    padding: 0.75rem 1rem;
-    background-color: var(--paper);
+  position: sticky;
+  inset-block-end: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.75rem 1rem;
+  background-color: var(--paper);
 }
 
 .contact-dialog__dot {
-    inline-size: 7px;
-    block-size: 7px;
-    flex: none;
-    border-radius: 50%;
-    background-color: var(--ink-soft);
+  inline-size: 7px;
+  block-size: 7px;
+  flex: none;
+  border-radius: 50%;
+  background-color: var(--ink-soft);
 }
 
 .contact-dialog__status {
-    color: var(--ink-soft);
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
 }
 
 .contact-dialog__send {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    min-block-size: 24px;
-    margin-inline-start: auto;
-    padding: 0;
-    border: 0;
-    background: transparent;
-    color: var(--signal-ink);
-    font-family: var(--font-mono);
-    font-size: 0.8rem;
-    font-weight: 700;
-    cursor: pointer;
-    transition: color 150ms ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-block-size: 24px;
+  margin-inline-start: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--signal-ink);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: color 150ms ease;
 }
 
 .contact-dialog__send:hover {
-    color: var(--ink);
+  color: var(--ink);
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .contact-dialog__close,
-    .contact-dialog__send {
-        transition: none;
-    }
+  .contact-dialog__close,
+  .contact-dialog__send {
+    transition: none;
+  }
 }
