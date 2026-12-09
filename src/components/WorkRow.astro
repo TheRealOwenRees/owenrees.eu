@@ -1,35 +1,45 @@
 ---
-import type { Project } from '@/data/projects';
+import type { CollectionEntry } from 'astro:content';
+import { formatDate } from '@/utils/formatDate';
 
 interface Props {
-  project: Project;
+  entry: CollectionEntry<'work'>;
   position: number;
 }
 
-const { project, position } = Astro.props;
+const { entry, position } = Astro.props;
+const { title, summary, role, date, tags, outcomes } = entry.data;
+
 const index = String(position).padStart(2, '0');
+const stamp = formatDate(date, 'compact');
 ---
 
 <li class="work-row">
-  <a class="work-row__link" href={project.href}>
+  <a class="work-row__link" href={`/work/${entry.id}`}>
     <span class="work-row__index" aria-hidden="true">{index}</span>
 
     <span class="work-row__body">
       <span class="work-row__heading">
-        <span class="work-row__title">{project.title}</span>
-        <span class="work-row__client">{project.client}</span>
+        <span class="work-row__title">{title}</span>
+        <span class="work-row__client">{role}</span>
       </span>
 
-      <span class="work-row__summary">{project.summary}</span>
+      <span class="work-row__summary">{summary}</span>
 
-      <span class="work-row__outcomes">
-        {project.outcomes.map((outcome) => <span class="work-row__outcome">{outcome}</span>)}
-      </span>
+      {
+        outcomes.length > 0 && (
+          <span class="work-row__outcomes">
+            {outcomes.map((outcome) => (
+              <span class="work-row__outcome">{outcome}</span>
+            ))}
+          </span>
+        )
+      }
     </span>
 
     <span class="work-row__meta">
-      <time class="work-row__year" datetime={String(project.year)}>{project.year}</time>
-      <span class="work-row__tags">{project.tags.join(' / ')}</span>
+      <time class="work-row__year" datetime={date.toISOString()}>{stamp}</time>
+      <span class="work-row__tags">{tags.join(' / ')}</span>
       <span class="work-row__arrow" aria-hidden="true">↗</span>
     </span>
   </a>

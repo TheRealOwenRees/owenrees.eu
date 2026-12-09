@@ -14,6 +14,7 @@ const work = defineCollection({
       role: z.string(),
       date: z.coerce.date(),
       tags: z.array(z.string()).default([]),
+      outcomes: z.array(z.string()).default([]),
       cover: image().optional(),
       url: z.url().optional(),
       repo: z.url().optional(),

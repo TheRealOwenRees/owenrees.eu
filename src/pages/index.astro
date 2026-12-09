@@ -5,8 +5,8 @@ import WorkRow from '@components/WorkRow.astro';
 import PostRow from '@components/PostRow.astro';
 import CopyEmail from '@components/CopyEmail.astro';
 import { SITE } from '@/site.config';
-import { PROJECTS } from '@/data/projects';
-import { POSTS } from '@/data/posts';
+// import { POSTS } from '@/data/posts';
+import { getCollection } from 'astro:content';
 
 const now = new Date();
 const month = now.getMonth();
@@ -19,8 +19,13 @@ const targetQuarter = (currentQuarter % 4) + 2;
 const targetYear = year + (currentQuarter === 4 ? 1 : 0);
 const workDate = `Q${targetQuarter} ${targetYear}`;
 
-const featuredProjects = PROJECTS.filter((project) => project.featured).slice(0, 3);
-const latestPosts = POSTS.slice(0, 3);
+const featuredProjects = (
+  await getCollection('work', ({ data }) => !data.draft && data.featured)
+)
+  .toSorted((a, b) => b.data.date.getTime() - a.data.date.getTime())
+  .slice(0, 3);
+
+// const latestPosts = POSTS.slice(0, 3);
 ---
 
 <MainLayout title={`${SITE.name} — ${SITE.role}`}>
@@ -59,9 +64,17 @@ const latestPosts = POSTS.slice(0, 3);
   <section class="home-section" id="work">
     <SectionHeader index="01" title="Selected work" href="/work" linkLabel="All work" />
 
-    <ul class="work-list" role="list">
-      {featuredProjects.map((project, i) => <WorkRow project={project} position={i + 1} />)}
-    </ul>
+    {
+      featuredProjects.length > 0 ? (
+        <ul class="work-list" role="list">
+          {featuredProjects.map((entry, i) => (
+            <WorkRow entry={entry} position={i + 1} />
+          ))}
+        </ul>
+      ) : (
+        <p class="work-index__empty">Case studies are on their way.</p>
+      )
+    }
   </section>
 
   <section class="home-section">
@@ -137,13 +150,13 @@ const latestPosts = POSTS.slice(0, 3);
     </a>
   </section>
 
-  <section class="home-section">
+  <!-- <section class="home-section">
     <SectionHeader index="04" title="Writing" href="/blog" linkLabel="All writing" />
 
     <ul class="post-list" role="list">
       {latestPosts.map((post) => <PostRow post={post} />)}
     </ul>
-  </section>
+  </section> -->
 
   <section class="contact">
     <!-- <SectionHeader index="05" title="Contact" /> -->

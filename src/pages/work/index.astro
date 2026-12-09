@@ -1,6 +1,6 @@
 ---
 import MainLayout from '@layouts/MainLayout.astro';
-import WorkEntryRow from '@components/WorkEntryRow.astro';
+import WorkRow from '@components/WorkRow.astro';
 import { getCollection } from 'astro:content';
 
 const allWork = (await getCollection('work', ({ data }) => !data.draft)).toSorted(
@@ -29,7 +29,7 @@ const count = String(allWork.length).padStart(2, '0');
       allWork.length > 0 ? (
         <ul class="work-list" role="list">
           {allWork.map((entry, i) => (
-            <WorkEntryRow entry={entry} position={i + 1} />
+            <WorkRow entry={entry} position={i + 1} />
           ))}
         </ul>
       ) : (
