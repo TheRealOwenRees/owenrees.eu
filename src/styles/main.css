@@ -5,6 +5,7 @@
 @import "components/_navbar.css" layer(layout);
 @import "layouts/_hero.css" layer(layout);
 @import "layouts/_home.css" layer(layout);
+@import "layouts/_work.css" layer(layout);
 @import "components/_footer.css" layer(layout);
 @import "components/_buttons.css" layer(components);
 @import "components/_icons.css" layer(components);
