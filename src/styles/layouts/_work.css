@@ -33,7 +33,7 @@
 
 .work-index__lead {
   max-width: var(--measure);
-  margin-top: 1rem;
+  margin: 1rem 0;
   color: var(--ink-soft);
   text-wrap: pretty;
 }

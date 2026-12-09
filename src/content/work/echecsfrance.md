@@ -28,11 +28,3 @@ I aimed to create a website that would allow people to find chess tournaments on
 The initial prototype for this was written in Python and Flask. After a few iterations, I decided to rewrite it in NextJS and TypeScript, taking advantage of Leaflet for the map.
 
 Data acquisition is done via a series of Python applications that I wrote. Upcoming tournament addresses are then accurately geolocated via the Google Maps API, and the coordinates along with all relevant information are stored in MongoDB. The main web application reads this database and populates the coordinates as pins on the map.
-
-<!--![](../../../public/echecsfrance/tournament-pin.jpg)-->
-
-## Learning Opportunities
-
-Not long after this project was deployed, another developer submitted a pull request with a new feature. This person has been a long standing contributor and maintainer of Echecs France ever since.
-
-Thanks to this developer's decades of experience, my own learning process was accelerated. I believe that I have learned more from working on this project than any other, thanks to me wanting to bring my code up to the same standard as the rest of the project.
