@@ -24,7 +24,9 @@ const dialogId = 'contact-dialog';
     </button>
   </header>
 
-  <form class="contact-dialog__form" id="contact-form">
+  <form action="https://api.web3forms.com/submit" method="POST" class="contact-dialog__form" id="contact-form">
+    <input type="hidden" name="access_key" value="9e7af213-b84b-4dc7-a462-aecc7a41fe48">
+        
     <div class="contact-dialog__row contact-dialog__row--to">
       <span class="contact-dialog__label" aria-hidden="true">To</span>
       <CopyEmail email={SITE.email} id="contact-dialog-email" />

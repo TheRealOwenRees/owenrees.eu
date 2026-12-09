@@ -32,8 +32,9 @@
   text-wrap: balance;
 }
 
-.hero__title em {
+.hero__title-accent {
   font-style: italic;
+  color: var(--signal-ink);
 }
 
 .hero__lead {

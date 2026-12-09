@@ -14,7 +14,7 @@ const year = now.getFullYear();
 
 const currentQuarter = Math.floor(month / 3) + 1; // 1..4
 
-// The next available quarter, rolling the year over after Q4.
+// The 2nd next available quarter, rolling the year over after Q4.
 const targetQuarter = (currentQuarter % 4) + 2;
 const targetYear = year + (currentQuarter === 4 ? 1 : 0);
 const workDate = `Q${targetQuarter} ${targetYear}`;
@@ -31,12 +31,12 @@ const latestPosts = POSTS.slice(0, 3);
     </p>
 
     <h1 class="hero__title">
-      I build web applications that are <em>fast, accessible, and built to last</em>.
+          Web applications and sites that are <em class="hero__title-accent">fast, accessible, and built to last</em>.
     </h1>
 
     <p class="hero__lead">
-      Product design and frontend engineering for small teams — from the first interface sketch to
-      the accessibility review before launch.
+        Web engineering for small businesses and product teams. From new builds to
+        catching bottlenecks and compliance gaps early.
     </p>
 
     <div class="hero__actions">
@@ -71,31 +71,29 @@ const latestPosts = POSTS.slice(0, 3);
       <li class="service">
         <h3 class="service__title">Application engineering</h3>
         <p class="service__copy">
-          Astro, React, and TypeScript — performance budgets, CI, and code that is still
-          maintainable in two years.
+            Complex web tools, internal platforms, and customer-facing software built with strict type safety, predictable state, and code that is still maintainable in two years.
         </p>
-        <p class="service__for">Best for teams shipping a new product, or rescuing an old one.</p>
+        <p class="service__for">Best for teams shipping a new product, or untangling an old one.</p>
       </li>
 
       <li class="service">
-        <h3 class="service__title">Accessibility auditing</h3>
+        <h3 class="service__title">Accessibility &amp; performance</h3>
         <p class="service__copy">
-          WCAG 2.2 AA audits, manual testing with real assistive technology, and a prioritised
+          WCAG 2.2 AA audits, manual testing with real assistive technology, Core Web Vitals profiling, and a prioritised
           remediation plan.
         </p>
         <p class="service__for">
-          Best for products with a compliance deadline — or an audit that keeps finding the same
-          issues.
+            Best for products with a compliance deadline or sluggish load times.
         </p>
       </li>
 
       <li class="service">
-        <h3 class="service__title">Design systems</h3>
+        <h3 class="service__title">Bespoke websites</h3>
         <p class="service__copy">
-          Tokens, components, and documentation that keep design and engineering speaking the same
-          language.
+            Fast, accessible marketing and business sites tailored to how you actually operate — without
+            bloated templates, heavy page builders, or unnecessary third-party scripts.
         </p>
-        <p class="service__for">Best for teams outgrowing ad-hoc components.</p>
+        <p class="service__for">Best for small businesses that want a site that loads quickly & ranks well.</p>
       </li>
     </ul>
   </section>
@@ -106,7 +104,7 @@ const latestPosts = POSTS.slice(0, 3);
     <div class="about">
       <div class="about__bio">
         <p>
-          I'm Owen, a frontend engineer based in {SITE.location}, France. I care about the unglamorous parts of the web: load times, keyboard support, and the error states most people skip.
+          I'm Owen, a product engineer based in {SITE.location}, France. I care about the unglamorous parts of the web: load times, keyboard support, and the error states most people skip.
         </p>
         <p>
             Whether I'm building custom websites for small businesses, shipping complex interfaces inside larger engineering teams, or auditing existing products for accessibility, performance, and compliance, I focus on web software that is fast, clear, and built to last.
@@ -124,7 +122,7 @@ const latestPosts = POSTS.slice(0, 3);
         </div>
         <div class="about__fact">
           <dt>Focus</dt>
-          <dd>Performance, accessibility, design systems</dd>
+          <dd>Performance, accessibility, maintainability</dd>
         </div>
         <div class="about__fact">
           <dt>Status</dt>
@@ -148,12 +146,9 @@ const latestPosts = POSTS.slice(0, 3);
   </section>
 
   <section class="contact">
-    <p class="contact__index">
-      <span aria-hidden="true">05</span>
-      / Contact
-    </p>
+    <!-- <SectionHeader index="05" title="Contact" /> -->
 
-    <h2 class="contact__title">Have something that needs to work for everyone?</h2>
+    <h2 class="contact__title">Have something worth building?</h2>
 
     <p class="contact__lead">
       Tell me what you're building and where it's getting stuck. I'll reply with an honest answer
