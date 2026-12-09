@@ -15,7 +15,7 @@ const year = now.getFullYear();
 const currentQuarter = Math.floor(month / 3) + 1; // 1..4
 
 // The next available quarter, rolling the year over after Q4.
-const targetQuarter = (currentQuarter % 4) + 1;
+const targetQuarter = (currentQuarter % 4) + 2;
 const targetYear = year + (currentQuarter === 4 ? 1 : 0);
 const workDate = `Q${targetQuarter} ${targetYear}`;
 
