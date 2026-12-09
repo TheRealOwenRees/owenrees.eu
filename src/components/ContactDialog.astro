@@ -26,7 +26,9 @@ const dialogId = 'contact-dialog';
 
   <form action="https://api.web3forms.com/submit" method="POST" class="contact-dialog__form" id="contact-form">
     <input type="hidden" name="access_key" value="9e7af213-b84b-4dc7-a462-aecc7a41fe48">
-        
+    <!-- Honeypot: people never see it; Web3Forms discards submissions that fill it. -->
+    <input type="checkbox" name="botcheck" hidden>
+
     <div class="contact-dialog__row contact-dialog__row--to">
       <span class="contact-dialog__label" aria-hidden="true">To</span>
       <CopyEmail email={SITE.email} id="contact-dialog-email" />
@@ -70,11 +72,29 @@ const dialogId = 'contact-dialog';
     </div>
 
     <footer class="contact-dialog__foot">
+      <p class="contact-dialog__status" data-contact-status role="status"></p>
       <button type="submit" class="contact-dialog__send">
         Send <span aria-hidden="true">&rarr;</span>
       </button>
     </footer>
   </form>
+
+  <section class="contact-dialog__sent" data-contact-sent hidden>
+    <p class="contact-dialog__sent-note" tabindex="-1">
+      Your message is on its way &mdash; thanks for getting in touch. I&rsquo;ll reply
+      within two working days.
+    </p>
+    <footer class="contact-dialog__foot">
+      <button
+        type="button"
+        class="contact-dialog__send"
+        command="close"
+        commandfor={dialogId}
+      >
+        Close
+      </button>
+    </footer>
+  </section>
 </dialog>
 
 <script>
@@ -83,9 +103,33 @@ const dialogId = 'contact-dialog';
   if (!d.dataset.contactDialogBound) {
     d.dataset.contactDialogBound = 'true';
 
-    // Swap this function when a delivery backend is chosen. Everything else
-    // (markup, validation, status region) stays the same.
-    function deliver(form: HTMLFormElement) {
+    // Posts to Web3Forms. Resolves once the message is accepted; throws when
+    // the request fails so the caller can fall back to email.
+    async function deliver(form: HTMLFormElement) {
+      const fields = Object.fromEntries(new FormData(form));
+
+      const response = await fetch(form.action, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          ...fields,
+          from_name: 'Contact form',
+          subject: fields.subject || 'Website enquiry',
+        }),
+      });
+
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || !result.success) {
+        throw new Error(result.message || `Request failed (${response.status})`);
+      }
+    }
+
+    // Last resort when the network or the endpoint fails: hand the draft to the
+    // visitor's mail client so the message is not silently lost.
+    function openMailClient(form: HTMLFormElement) {
       const data = new FormData(form);
       const email = String(data.get('email') || '').trim();
       const subject = String(data.get('subject') || '').trim();
@@ -98,36 +142,84 @@ const dialogId = 'contact-dialog';
       });
 
       const base = form.closest('dialog')?.dataset.mailto;
-      if (!base) return null;
+      if (!base) return;
 
       // URLSearchParams uses "+" for spaces, which mail clients do not decode.
       window.location.href = `${base}?${params.toString().replaceAll('+', '%20')}`;
-      return 'opening your mail app\xA0…';
+    }
+
+    // Swaps the compose form for the confirmation screen.
+    function showSent(dialog: HTMLDialogElement) {
+      if (!dialog.open) return;
+
+      const form = dialog.querySelector('#contact-form');
+      const sent = dialog.querySelector('[data-contact-sent]');
+      const title = dialog.querySelector('.contact-dialog__title');
+      if (!(form instanceof HTMLFormElement) || !(sent instanceof HTMLElement)) return;
+
+      form.hidden = true;
+      sent.hidden = false;
+
+      if (title) {
+        dialog.dataset.title ??= title.textContent ?? '';
+        title.textContent = 'Sent';
+      }
+
+      sent.querySelector<HTMLElement>('.contact-dialog__sent-note')?.focus();
+    }
+
+    // Restores the compose form however the dialog was closed (command button,
+    // backdrop click or Esc).
+    function resetDialog(dialog: HTMLDialogElement) {
+      const form = dialog.querySelector('#contact-form');
+      const sent = dialog.querySelector('[data-contact-sent]');
+      const title = dialog.querySelector('.contact-dialog__title');
+      const status = form?.querySelector('[data-contact-status]');
+
+      if (form instanceof HTMLFormElement) form.hidden = false;
+      if (sent instanceof HTMLElement) sent.hidden = true;
+      if (status) status.textContent = '';
+      if (title && dialog.dataset.title) title.textContent = dialog.dataset.title;
     }
 
     // Delegated so it survives view-transition navigations, which replace the
     // dialog element without re-running this module.
-    document.addEventListener('submit', (event) => {
+    document.addEventListener('submit', async (event) => {
       const form = event.target;
       if (!(form instanceof HTMLFormElement) || form.id !== 'contact-form') return;
 
       event.preventDefault();
 
+      const dialog = form.closest('dialog');
       const status = form.querySelector('[data-contact-status]');
-      const message = deliver(form);
-      if (status && message) status.textContent = message;
+      const button = form.querySelector('.contact-dialog__send');
+
+      if (status) status.textContent = 'sending\xA0…';
+      if (button instanceof HTMLButtonElement) button.disabled = true;
+
+      try {
+        await deliver(form);
+        form.reset();
+        if (dialog instanceof HTMLDialogElement) showSent(dialog);
+      } catch {
+        openMailClient(form);
+        if (status) status.textContent = 'could not send\xA0— opening your mail app\xA0…';
+      } finally {
+        if (button instanceof HTMLButtonElement) button.disabled = false;
+      }
     });
 
-    document.addEventListener('click', (event) => {
-      if (!(event.target instanceof Element)) return;
-
-      const trigger = event.target.closest('button[command="show-modal"]');
-      if (!trigger) return;
-
-      const dialog = document.getElementById(trigger.getAttribute('commandfor') || '');
-      const status = dialog?.querySelector('[data-contact-status]');
-      if (status) status.textContent = 'ready';
-    });
+    // `close` does not bubble, but it still runs through the capture phase.
+    document.addEventListener(
+      'close',
+      (event) => {
+        const dialog = event.target;
+        if (dialog instanceof HTMLDialogElement && dialog.id === 'contact-dialog') {
+          resetDialog(dialog);
+        }
+      },
+      true,
+    );
 
     // Progressive enhancement for browsers without Invoker Commands.
     if (!('commandForElement' in HTMLButtonElement.prototype)) {

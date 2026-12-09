@@ -166,18 +166,15 @@
   background-color: var(--paper);
 }
 
-.contact-dialog__dot {
-  inline-size: 7px;
-  block-size: 7px;
-  flex: none;
-  border-radius: 50%;
-  background-color: var(--ink-soft);
-}
-
 .contact-dialog__status {
   color: var(--ink-soft);
   font-family: var(--font-mono);
   font-size: 0.7rem;
+}
+
+/* Only takes up room once it has something to say. */
+.contact-dialog__status:empty {
+  display: none;
 }
 
 .contact-dialog__send {
@@ -199,6 +196,31 @@
 
 .contact-dialog__send:hover {
   color: var(--ink);
+}
+
+.contact-dialog__send:disabled {
+  color: var(--ink-soft);
+  cursor: progress;
+}
+
+/* Sent confirmation -------------------------------------------------------- */
+
+.contact-dialog__sent[hidden] {
+  display: none;
+}
+
+.contact-dialog__sent-note {
+  max-width: 34ch;
+  padding: 1.75rem 1rem;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+
+/* Focus lands here so screen readers announce the confirmation; a ring around
+   static text would just read as a stray box. The Close button is next in the
+   tab order and keeps its own ring. */
+.contact-dialog__sent-note:focus {
+  outline: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
