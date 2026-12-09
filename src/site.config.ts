@@ -7,7 +7,7 @@ export const SITE = {
   description:
     "Portfolio of Owen Rees — web application engineering, with an emphasis on speed, accessibility, and the details most people skip.",
   status: "Accepting new clients for",
-  location: "Angers, France",
+  location: "Maine-et-Loire, France",
   timezone: "CET",
   social: [
     { label: "GitHub", href: "https://github.com/therealowenrees" },
@@ -18,7 +18,7 @@ export const SITE = {
 
 export const NAV_LINKS = [
   { label: "Work", href: "/work" },
+  // { label: "Writing", href: "/blog" },
   { label: "About", href: "/about" },
-  { label: "Writing", href: "/blog" },
   { label: "Resume", href: "/resume" },
 ] as const;

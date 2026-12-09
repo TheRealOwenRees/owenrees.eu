@@ -1,0 +1,82 @@
+---
+interface Testimonial {
+  author: string;
+  title: string;
+  quote: string;
+}
+
+interface ResumeItem {
+  title: string;
+  org?: string;
+  date: string;
+  link?: string;
+  description?: string;
+  bullets?: string[];
+  tags?: string[];
+  testimonial?: Testimonial;
+}
+
+interface Props {
+  title: string;
+  items: ResumeItem[];
+}
+
+const { title, items } = Astro.props;
+const headingId = `resume-${title.toLowerCase().replace(/\s+/g, "-")}`;
+---
+
+<section class="resume-section" aria-labelledby={headingId}>
+  <h2 class="resume-section__title" id={headingId}>
+    {title}
+  </h2>
+
+  <ol class="resume-list" role="list">
+    {items.map((item) => (
+      <li class="resume-entry">
+        <p class="resume-entry__date">{item.date}</p>
+
+        <div class="resume-entry__body">
+          <h3 class="resume-entry__title">
+            {item.link ? (
+              <a href={item.link} target="_blank" rel="noopener">
+                {item.title}
+                <span class="visually-hidden"> (opens in a new tab)</span>
+              </a>
+            ) : (
+              item.title
+            )}
+          </h3>
+
+          {item.org && <p class="resume-entry__org">{item.org}</p>}
+
+          {item.description && <p class="resume-entry__description">{item.description}</p>}
+
+          {item.bullets && (
+            <ul class="resume-entry__points" role="list">
+              {item.bullets.map((bullet) => (
+                <li>{bullet}</li>
+              ))}
+            </ul>
+          )}
+
+          {item.tags && item.tags.length > 0 && (
+            <ul class="resume-entry__tags" role="list">
+              {item.tags.map((tag) => (
+                <li>{tag}</li>
+              ))}
+            </ul>
+          )}
+
+          {item.testimonial && (
+            <figure class="resume-testimonial">
+              <blockquote class="resume-testimonial__quote">{item.testimonial.quote}</blockquote>
+              <figcaption class="resume-testimonial__author">
+                {item.testimonial.author} — {item.testimonial.title}
+              </figcaption>
+            </figure>
+          )}
+        </div>
+      </li>
+    ))}
+  </ol>
+</section>

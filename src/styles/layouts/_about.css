@@ -1,0 +1,85 @@
+/* --------------------------------------------------------------------------
+   About page
+   -------------------------------------------------------------------------- */
+
+.about-page {
+  padding-block: var(--section-space);
+}
+
+.about-page__eyebrow {
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.about-page__title {
+  max-width: 20ch;
+  margin-top: 0.75rem;
+  font-size: clamp(2rem, 1.4rem + 2.6vw, 3.5rem);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.about-page__lead {
+  max-width: var(--measure);
+  margin-top: 1rem;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+
+/* --------------------------------------------------------------------------
+   About page body (hand-authored content)
+   -------------------------------------------------------------------------- */
+
+.about-page__body {
+  max-width: 62ch;
+  margin-top: 2.5rem;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+
+.about-page__body > * + * {
+  margin-top: 1rem;
+}
+
+.about-page__body h2,
+.about-page__body h3 {
+  margin-top: 2.25rem;
+  color: var(--ink);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.about-page__body h2 {
+  font-size: 1.5rem;
+}
+
+.about-page__body h3 {
+  font-size: 1.15rem;
+}
+
+.about-page__body a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--ink-soft);
+  text-underline-offset: 3px;
+}
+
+.about-page__body ul,
+.about-page__body ol {
+  padding-left: 1.25rem;
+}
+
+.about-page__body li + li {
+  margin-top: 0.4rem;
+}
+
+.about-page__body li::marker {
+  color: var(--signal);
+}

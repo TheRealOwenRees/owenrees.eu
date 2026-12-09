@@ -1,0 +1,200 @@
+/* --------------------------------------------------------------------------
+   Resume page
+   -------------------------------------------------------------------------- */
+
+.resume-page {
+  padding-block: var(--section-space);
+}
+
+.resume-page__eyebrow {
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.resume-page__title {
+  max-width: 20ch;
+  margin-top: 0.75rem;
+  font-size: clamp(2rem, 1.4rem + 2.6vw, 3.5rem);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.resume-page__lead {
+  max-width: var(--measure);
+  margin-top: 1rem;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+
+.resume-page__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.25rem;
+  margin-top: 1.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.resume-page__links a {
+  color: var(--ink-soft);
+  text-decoration: none;
+  transition: color 150ms ease;
+}
+
+.resume-page__links a:hover {
+  color: var(--ink);
+}
+
+/* --------------------------------------------------------------------------
+   Resume sections and entries
+   -------------------------------------------------------------------------- */
+
+.resume-section {
+  margin-top: 3rem;
+}
+
+.resume-section__title {
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.resume-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.resume-entry {
+  display: grid;
+  gap: 0.5rem 2rem;
+  grid-template-columns: 1fr;
+  padding-block: 1.5rem;
+  border-bottom: 1px solid var(--line);
+}
+
+@media (min-width: 45rem) {
+  .resume-entry {
+    grid-template-columns: 10rem minmax(0, 1fr);
+  }
+}
+
+.resume-entry__date {
+  padding-top: 0.15rem;
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  line-height: 1.6;
+  text-transform: uppercase;
+}
+
+.resume-entry__title {
+  font-size: 1.15rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.resume-entry__title a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--ink-soft);
+  text-underline-offset: 3px;
+  transition: text-decoration-color 150ms ease;
+}
+
+.resume-entry__title a:hover {
+  text-decoration-color: var(--ink);
+}
+
+.resume-entry__org {
+  margin-top: 0.2rem;
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.resume-entry__description {
+  max-width: var(--measure);
+  margin-top: 0.6rem;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+
+.resume-entry__points {
+  max-width: var(--measure);
+  margin-top: 0.75rem;
+  padding-left: 1.1rem;
+  color: var(--ink-soft);
+}
+
+.resume-entry__points li + li {
+  margin-top: 0.4rem;
+}
+
+.resume-entry__points li::marker {
+  color: var(--signal);
+}
+
+.resume-entry__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.9rem;
+  margin-top: 0.9rem;
+  padding: 0;
+  list-style: none;
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* --------------------------------------------------------------------------
+   Testimonial
+   -------------------------------------------------------------------------- */
+
+.resume-testimonial {
+  max-width: var(--measure);
+  margin-top: 1.25rem;
+  padding-left: 1rem;
+  border-left: 2px solid var(--signal);
+}
+
+.resume-testimonial__quote {
+  color: var(--ink-soft);
+  font-style: italic;
+  text-wrap: pretty;
+}
+
+.resume-testimonial__author {
+  margin-top: 0.5rem;
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .resume-page__links a,
+  .resume-entry__title a {
+    transition: none;
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "languages": {
+    "Astro": {
+      "formatter": [{ "language_server": { "name": "oxfmt" } }]
+    }
+  }
+}

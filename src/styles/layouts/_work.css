@@ -1,0 +1,227 @@
+/* --------------------------------------------------------------------------
+   Work index
+   -------------------------------------------------------------------------- */
+
+.work-index {
+  padding-block: var(--section-space);
+}
+
+.work-index__eyebrow {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.work-index__count {
+  letter-spacing: 0.04em;
+}
+
+.work-index__title {
+  max-width: 20ch;
+  margin-top: 0.75rem;
+  font-size: clamp(2rem, 1.4rem + 2.6vw, 3.5rem);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.work-index__lead {
+  max-width: var(--measure);
+  margin: 1rem 0;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+
+.work-index__empty {
+  padding-block: 2rem;
+  border-top: 1px solid var(--line);
+  color: var(--ink-soft);
+}
+
+/* --------------------------------------------------------------------------
+   Work case study
+   -------------------------------------------------------------------------- */
+
+.work-page {
+  padding-block: var(--section-space);
+}
+
+.work-page__back {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 24px;
+  gap: 0.35rem;
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: color 150ms ease;
+}
+
+.work-page__back:hover {
+  color: var(--ink);
+}
+
+.work-page__title {
+  max-width: 20ch;
+  margin-top: 1.5rem;
+  font-size: clamp(2rem, 1.4rem + 2.4vw, 3rem);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.work-page__summary {
+  max-width: var(--measure);
+  margin-top: 1rem;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+
+.work-page__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2.5rem;
+  margin-top: 2rem;
+  padding-block: 0.9rem;
+  border-block: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+}
+
+.work-page__meta-item {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+}
+
+.work-page__meta-item dt {
+  color: var(--ink-soft);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.work-page__meta-item dd {
+  color: var(--ink);
+  letter-spacing: 0.02em;
+}
+
+/* --------------------------------------------------------------------------
+   Case study cover
+   -------------------------------------------------------------------------- */
+
+.work-page__cover {
+  max-width: 40rem;
+  margin-top: 2rem;
+}
+
+.work-page__cover img {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  background-color: var(--surface);
+}
+
+/* --------------------------------------------------------------------------
+   Case study body (rendered markdown)
+   -------------------------------------------------------------------------- */
+
+.work-page__body {
+  max-width: 62ch;
+  margin-top: 2.5rem;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+
+.work-page__body > * + * {
+  margin-top: 1rem;
+}
+
+.work-page__body h2,
+.work-page__body h3 {
+  margin-top: 2.25rem;
+  color: var(--ink);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.work-page__body h2 {
+  font-size: 1.5rem;
+}
+
+.work-page__body h3 {
+  font-size: 1.15rem;
+}
+
+.work-page__body a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--ink-soft);
+  text-underline-offset: 3px;
+  transition: text-decoration-color 150ms ease;
+}
+
+.work-page__body a:hover {
+  text-decoration-color: var(--ink);
+}
+
+.work-page__body ul,
+.work-page__body ol {
+  padding-left: 1.25rem;
+}
+
+.work-page__body li + li {
+  margin-top: 0.4rem;
+}
+
+.work-page__body li::marker {
+  color: var(--signal);
+}
+
+.work-page__body pre {
+  overflow-x: auto;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  background-color: var(--surface);
+}
+
+.work-page__body code {
+  font-size: 0.85em;
+}
+
+.work-page__body pre code {
+  font-size: 0.8rem;
+}
+
+.work-page__body blockquote {
+  padding-left: 1rem;
+  border-left: 2px solid var(--signal);
+}
+
+.work-page__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work-page__back,
+  .work-page__body a {
+    transition: none;
+  }
+}

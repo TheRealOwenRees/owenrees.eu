@@ -1,6 +1,124 @@
 ---
 import MainLayout from "@layouts/MainLayout.astro";
+import ResumeSection from "@components/ResumeSection.astro";
+import { SITE } from "@/site.config";
+
+const experience = [
+  {
+    title: "Product Engineer (Contract)",
+    org: "RWO GmbH · Germany, Remote",
+    date: "Jul 2024 — Present",
+    bullets: [
+      "Own the product end to end as the platform's sole engineer — taking stakeholder specifications from problem statement through product design, full-stack implementation, deployment, and ongoing support.",
+      "Designed and shipped the core platform: a 10,000+ variant catalog, automated quotation calculators, dynamic PDF document generation, and a real-time manufacturing timeline tracker used by product teams and the shop floor.",
+      "Own DevOps and security as well as the application — provisioned and hardened Linux servers, built Docker-based CI/CD pipelines, enforced access controls, and added Fail2ban and other hardening to protect internet-facing services.",
+      "Triage and prioritise the continuous stream of bugs, change requests, and improvements between delivery phases, deciding what to fix now, schedule next, or decline based on business impact and remaining capacity.",
+    ],
+    tags: [
+      "React",
+      "GraphQL",
+      "MariaDB",
+      "TypeScript",
+      "Docker",
+      "DevOps",
+      "CI/CD",
+      "Linux",
+      "Security",
+    ],
+  },
+  {
+    title: "Freelance Web Developer",
+    org: "France, Remote",
+    date: "May 2023 — Present",
+    bullets: [
+      "Developed custom, high-performance websites for small business clients using modern web technologies, tailoring features to specific operational needs and brand identities.",
+      "Conducted comprehensive WCAG accessibility and GDPR compliance audits, identifying technical barriers and implementing remediations to ensure 100% regulatory adherence.",
+      "Enhanced user experience and site performance by implementing image optimizations, advanced caching, and mobile-first design, reducing page load times by up to 40%.",
+    ],
+    tags: ["HTML", "CSS", "Astro", "Accessibility"],
+    testimonial: {
+      author: "Clement Law",
+      title: "Staff DevOps Engineer, Google Cloud",
+      quote:
+        "Owen is a sociable, empathetic and articulate communicator. He picks up new skills and technologies quickly and deeply and would be a great asset on any team.",
+    },
+  },
+  {
+    title: "Core Contributor & Mentor (Volunteering)",
+    org: "Exercism.org · Remote",
+    date: "Jan 2023 — Present",
+    bullets: [
+      "Architecting and launching the ReScript language track, designing core modules for syntax, data structures, and pattern matching to establish a high-quality pedagogical foundation.",
+      "Mentored 100+ students on writing clean, idiomatic code in functional and object-oriented paradigms.",
+      "Peer-reviewing cross-track code contributions and fixing build-critical bugs in Dockerised environments to ensure 100% technical accuracy across the platform.",
+    ],
+    tags: ["ReScript", "OCaml", "TypeScript", "Python", "Elixir", "Bash", "CI/CD"],
+  },
+];
+
+const openSource = [
+  {
+    title: "Echecs France",
+    org: "Creator & Maintainer",
+    date: "Jan 2023 — Present",
+    link: "https://echecsfrance.com",
+    description:
+      "Lets users explore French chess tournaments and clubs on an interactive map, replacing static lists with a location-based interface covering 800+ clubs, 400 active tournaments, and 3,500 historical events.",
+    tags: ["NextJS", "TypeScript", "FastAPI", "Python", "DevOps", "Docker"],
+  },
+  {
+    title: "ChessScribe",
+    org: "Creator & Maintainer",
+    date: "Jan 2023 — Present",
+    link: "https://chess-scribe.org",
+    description:
+      "Converts chess PGN files into publication-quality PDF files, complete with position diagrams.",
+    tags: ["TanStack Start", "TypeScript", "OCaml", "Docker", "LaTeX"],
+  },
+  {
+    title: "pgn_to_tex",
+    org: "Creator & Maintainer",
+    date: "Jan 2023 — Present",
+    link: "https://opam.ocaml.org/packages/pgn_to_tex/",
+    description:
+      "A PGN to LaTeX markdown parser. Uses Menhir to build an AST of the PGN, then converts it to LaTeX.",
+    tags: ["OCaml", "LaTeX"],
+  },
+  {
+    title: "Plant ID Discord Bot",
+    org: "Creator & Maintainer",
+    date: "Mar 2022 — Present",
+    link: "https://github.com/therealowenrees/plantid-discord-bot",
+    description: "A plant identification Discord bot.",
+    tags: ["Elixir", "Discord"],
+  },
+];
 ---
+
 <MainLayout title="Resume">
-    Resume
+  <section class="resume-page">
+    <header class="resume-page__head">
+      <p class="resume-page__eyebrow">Resume / CV</p>
+
+      <h1 class="resume-page__title">{SITE.name}</h1>
+
+      <p class="resume-page__lead">
+        Web application developer with three years of experience designing and building digital
+        tools for manufacturing companies and small businesses, including clients such as RWO GmbH.
+      </p>
+
+      <nav class="resume-page__links" aria-label="Elsewhere">
+        <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+        <a href="https://github.com/therealowenrees" target="_blank" rel="noopener">
+          GitHub<span class="visually-hidden"> (opens in a new tab)</span>
+        </a>
+        <a href="https://www.linkedin.com/in/therealowenrees" target="_blank" rel="noopener">
+          LinkedIn<span class="visually-hidden"> (opens in a new tab)</span>
+        </a>
+      </nav>
+    </header>
+
+    <ResumeSection title="Experience" items={experience} />
+    <ResumeSection title="Open Source" items={openSource} />
+  </section>
 </MainLayout>

@@ -1,6 +1,38 @@
 ---
 import MainLayout from "@layouts/MainLayout.astro";
+import WorkRow from "@components/WorkRow.astro";
+import { getCollection } from "astro:content";
+
+const allWork = (await getCollection("work", ({ data }) => !data.draft)).toSorted(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime(),
+);
+
+const count = String(allWork.length).padStart(2, "0");
 ---
-<MainLayout title="Work">
-    Work
+
+<MainLayout title="Work" description="Selected projects in web and application engineering.">
+  <section class="work-index">
+    <header class="work-index__head">
+      <p class="work-index__eyebrow">
+        All work <span class="work-index__count">({count})</span>
+      </p>
+
+      <h1 class="work-index__title">Selected work</h1>
+
+      <p class="work-index__lead">
+        Case studies from client projects and open source — what the problem was, what I built, and
+        what changed.
+      </p>
+    </header>
+
+    {allWork.length > 0 ? (
+      <ul class="work-list" role="list">
+        {allWork.map((entry, i) => (
+          <WorkRow entry={entry} position={i + 1} />
+        ))}
+      </ul>
+    ) : (
+      <p class="work-index__empty">No case studies published yet.</p>
+    )}
+  </section>
 </MainLayout>
