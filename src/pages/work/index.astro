@@ -1,6 +1,31 @@
 ---
 import MainLayout from "@layouts/MainLayout.astro";
+import { getCollection } from 'astro:content';
+import { formatDate } from '@/utils/formatDate';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  entry: CollectionEntry<'work'>;
+}
+
+const allWork = (await getCollection('work', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+
+const { entry } = Astro.props;
+const { title, summary, date, tags } = entry.data;
+
+const stamp = formatDate(date, "compact");
 ---
-<MainLayout title="Work">
-    Work
+<MainLayout title="Work" description="Selected projects in web and application engineering.">
+    <section>
+        <div>heading</div>
+        <div>
+            {allWork.map((entry) => (
+            <a href={`/work/${entry.id}`}>
+                <span>{stamp}</span>
+            </a>
+            ))}
+        </div>
+    </section>
 </MainLayout>
