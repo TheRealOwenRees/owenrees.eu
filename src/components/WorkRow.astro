@@ -1,5 +1,6 @@
 ---
 import type { CollectionEntry } from "astro:content";
+import { Image } from "astro:assets";
 import { formatDate } from "@/utils/formatDate";
 
 interface Props {
@@ -8,17 +9,29 @@ interface Props {
 }
 
 const { entry, position } = Astro.props;
-const { title, summary, role, date, stack, outcomes } = entry.data;
+const { title, summary, role, date, stack, outcomes, cover } = entry.data;
 
 const index = String(position).padStart(2, "0");
 const stamp = formatDate(date, "compact");
 ---
 
 <li class="work-row">
-  <a class="work-row__link" href={`/work/${entry.id}`}>
+  <a class:list={["work-row__link", cover && "work-row__link--media"]} href={`/work/${entry.id}`}>
     <span class="work-row__index" aria-hidden="true">
       {index}
     </span>
+
+    {cover && (
+      <Image
+        class="work-row__thumb"
+        src={cover}
+        alt=""
+        widths={[80, 120, 240, 360]}
+        sizes="(min-width: 700px) 120px, 80px"
+        loading="lazy"
+        decoding="async"
+      />
+    )}
 
     <span class="work-row__body">
       <span class="work-row__heading">

@@ -4,6 +4,8 @@ summary: Convert chess PGN files into publication quality PDF files.
 role: Creator & Maintainer / Open Source
 date: 2023-01-20
 stack: [OCaml, TypeScript, TanStack Start]
+cover: ./images/chesss-scribe-cover.png
+coverAlt: Placeholder preview of the Chess Scribe PGN to PDF converter.
 additionalTags: ["Chess", "PGN", "PDF", "LaTeX"]
 url: https://chess-scribe.org
 repo: https://github.com/TheRealOwenRees/chess-scribe-website

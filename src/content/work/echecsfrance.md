@@ -4,6 +4,8 @@ summary: Explore French chess tournaments and clubs on an interactive map.
 role: Creator & Maintainer / Open Source
 date: 2023-01-20
 stack: ["Leaflet", "NextJS", "Python", "Node"]
+cover: ./images/echecsfrance-cover.png
+coverAlt: Placeholder preview of the Echecs France tournament map.
 additionalTags: ["Chess", "Map"]
 url: https://echecsfrance.com
 repo: https://github.com/therealowenrees/echecsfrance

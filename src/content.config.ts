@@ -17,6 +17,7 @@ const work = defineCollection({
       additionalTags: z.array(z.string()).default([]),
       outcomes: z.array(z.string()).default([]),
       cover: image().optional(),
+      coverAlt: z.string().optional(),
       url: z.url().optional(),
       repo: z.url().optional(),
       featured: z.boolean().default(false),

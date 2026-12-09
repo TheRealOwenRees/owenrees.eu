@@ -1,6 +1,7 @@
 ---
 import MainLayout from "@layouts/MainLayout.astro";
 import { getCollection, render, type CollectionEntry } from "astro:content";
+import { Image } from "astro:assets";
 import { formatDate } from "@/utils/formatDate";
 
 export async function getStaticPaths() {
@@ -17,14 +18,14 @@ interface Props {
 }
 
 const { entry } = Astro.props;
-const { title, summary, role, date, stack, url, repo } = entry.data;
+const { title, summary, role, date, stack, url, repo, cover, coverAlt } = entry.data;
 const { Content } = await render(entry);
 
 const formattedDate = formatDate(date);
 const hasBody = Boolean(entry.body?.trim());
 ---
 
-<MainLayout title={title} description={summary}>
+<MainLayout title={title} description={summary} image={cover?.src}>
   <article class="work-page">
     <a class="work-page__back" href="/work">
       ← All work
@@ -54,6 +55,19 @@ const hasBody = Boolean(entry.body?.trim());
         </div>
       )}
     </dl>
+
+    {cover && (
+      <figure class="work-page__cover">
+        <Image
+          src={cover}
+          alt={coverAlt ?? ""}
+          widths={[480, 640, 960, 1280]}
+          sizes="(min-width: 40rem) 40rem, 100vw"
+          loading="eager"
+          fetchpriority="high"
+        />
+      </figure>
+    )}
 
     {hasBody && (
       <div class="work-page__body">

@@ -4,6 +4,8 @@ summary: Master chess endgames.
 role: Creator & Maintainer / Open Source
 date: 2026-09-25
 stack: [Elixir, Phoenix, PostgreSQL]
+cover: ./images/innersquare-cover.png
+coverAlt: Placeholder preview of the Inner Square endgame trainer.
 url: https://innersquare.app/
 repo: https://github.com/therealowenrees/chess-endgame-trainer
 featured: true
