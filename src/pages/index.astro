@@ -1,12 +1,12 @@
 ---
-import MainLayout from '@layouts/MainLayout.astro';
-import SectionHeader from '@components/SectionHeader.astro';
-import WorkRow from '@components/WorkRow.astro';
-import PostRow from '@components/PostRow.astro';
-import CopyEmail from '@components/CopyEmail.astro';
-import { SITE } from '@/site.config';
+import MainLayout from "@layouts/MainLayout.astro";
+import SectionHeader from "@components/SectionHeader.astro";
+import WorkRow from "@components/WorkRow.astro";
+import PostRow from "@components/PostRow.astro";
+import CopyEmail from "@components/CopyEmail.astro";
+import { SITE } from "@/site.config";
 // import { POSTS } from '@/data/posts';
-import { getCollection } from 'astro:content';
+import { getCollection } from "astro:content";
 
 const now = new Date();
 const month = now.getMonth();
@@ -19,9 +19,7 @@ const targetQuarter = (currentQuarter % 4) + 2;
 const targetYear = year + (currentQuarter === 4 ? 1 : 0);
 const workDate = `Q${targetQuarter} ${targetYear}`;
 
-const featuredProjects = (
-  await getCollection('work', ({ data }) => !data.draft && data.featured)
-)
+const featuredProjects = (await getCollection("work", ({ data }) => !data.draft && data.featured))
   .toSorted((a, b) => b.data.date.getTime() - a.data.date.getTime())
   .slice(0, 3);
 
@@ -36,18 +34,21 @@ const featuredProjects = (
     </p>
 
     <h1 class="hero__title">
-          Web applications and sites that are <em class="hero__title-accent">fast, accessible, and built to last</em>
+      Web applications and sites that are{" "}
+      <em class="hero__title-accent">fast, accessible, and built to last</em>
     </h1>
 
     <p class="hero__lead">
-        Web engineering for small businesses and product teams. From new builds to
-        catching bottlenecks and compliance gaps early.
+      Web engineering for small businesses and product teams. From new builds to catching
+      bottlenecks and compliance gaps early.
     </p>
 
     <div class="hero__actions">
-      <a class="button" href="#work">
+      <a class="button" href="/work">
         See selected work
-        <span class="button__arrow" aria-hidden="true">→</span>
+        <span class="button__arrow" aria-hidden="true">
+          →
+        </span>
       </a>
       <button
         class="text-link"
@@ -62,19 +63,17 @@ const featuredProjects = (
   </section>
 
   <section class="home-section" id="work">
-    <SectionHeader index="01" title="Selected work" href="/work" linkLabel="All work" />
+    <SectionHeader index="01" title="Featured work" href="/work" linkLabel="All work" />
 
-    {
-      featuredProjects.length > 0 ? (
-        <ul class="work-list" role="list">
-          {featuredProjects.map((entry, i) => (
-            <WorkRow entry={entry} position={i + 1} />
-          ))}
-        </ul>
-      ) : (
-        <p class="work-index__empty">Case studies are on their way.</p>
-      )
-    }
+    {featuredProjects.length > 0 ? (
+      <ul class="work-list" role="list">
+        {featuredProjects.map((entry, i) => (
+          <WorkRow entry={entry} position={i + 1} />
+        ))}
+      </ul>
+    ) : (
+      <p class="work-index__empty">Case studies are on their way.</p>
+    )}
   </section>
 
   <section class="home-section">
@@ -84,7 +83,8 @@ const featuredProjects = (
       <li class="service">
         <h3 class="service__title">Application engineering</h3>
         <p class="service__copy">
-            Complex web tools, internal platforms, and customer-facing software built with strict type safety, predictable state, and code that is still maintainable in two years.
+          Complex web tools, internal platforms, and customer-facing software built with strict type
+          safety, predictable state, and code that is still maintainable in two years.
         </p>
         <p class="service__for">Best for teams shipping a new product, or untangling an old one.</p>
       </li>
@@ -92,21 +92,23 @@ const featuredProjects = (
       <li class="service">
         <h3 class="service__title">Accessibility &amp; performance</h3>
         <p class="service__copy">
-          WCAG 2.2 AA audits, manual testing with real assistive technology, Core Web Vitals profiling, and a prioritised
-          remediation plan.
+          WCAG 2.2 AA audits, manual testing with real assistive technology, Core Web Vitals
+          profiling, and a prioritised remediation plan.
         </p>
         <p class="service__for">
-            Best for products with a compliance deadline or sluggish load times.
+          Best for products with a compliance deadline or sluggish load times.
         </p>
       </li>
 
       <li class="service">
         <h3 class="service__title">Bespoke websites</h3>
         <p class="service__copy">
-            Fast, accessible marketing and business sites tailored to how you actually operate — without
-            bloated templates, heavy page builders, or unnecessary third-party scripts.
+          Fast, accessible marketing and business sites tailored to how you actually operate —
+          without bloated templates, heavy page builders, or unnecessary third-party scripts.
         </p>
-        <p class="service__for">Best for small businesses that want a site that loads quickly & ranks well.</p>
+        <p class="service__for">
+          Best for small businesses that want a site that loads quickly & ranks well.
+        </p>
       </li>
     </ul>
   </section>
@@ -117,10 +119,15 @@ const featuredProjects = (
     <div class="about">
       <div class="about__bio">
         <p>
-          I'm Owen, a product engineer based in {SITE.location}, France. I care about the unglamorous parts of the web: load times, keyboard support, and the error states most people skip.
+          I'm Owen, a product engineer based in {SITE.location}, France. I care about the
+          unglamorous parts of the web: load times, keyboard support, and the error states most
+          people skip.
         </p>
         <p>
-            Whether I'm building custom websites for small businesses, shipping complex interfaces inside larger engineering teams, or auditing existing products for accessibility, performance, and compliance, I focus on web software that is fast, clear, and built to last.
+          Whether I'm building custom websites for small businesses, shipping complex interfaces
+          inside larger engineering teams, or auditing existing products for accessibility,
+          performance, and compliance, I focus on web software that is fast, clear, and built to
+          last.
         </p>
       </div>
 
@@ -139,7 +146,9 @@ const featuredProjects = (
         </div>
         <div class="about__fact">
           <dt>Status</dt>
-          <dd>{SITE.status} {workDate}</dd>
+          <dd>
+            {SITE.status} {workDate}
+          </dd>
         </div>
       </dl>
     </div>
@@ -177,7 +186,9 @@ const featuredProjects = (
         aria-haspopup="dialog"
       >
         Start a message
-        <span class="button__arrow" aria-hidden="true">→</span>
+        <span class="button__arrow" aria-hidden="true">
+          →
+        </span>
       </button>
 
       <CopyEmail email={SITE.email} />

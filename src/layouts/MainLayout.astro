@@ -1,11 +1,11 @@
 ---
-import '@styles/main.css'
-import Header from '@components/Header.astro';
-import Footer from '@components/Footer.astro';
-import ContactDialog from '@components/ContactDialog.astro';
-import { SITE } from '@/site.config';
-import { ClientRouter } from 'astro:transitions';
-import { Font } from 'astro:assets';
+import "@styles/main.css";
+import Header from "@components/Header.astro";
+import Footer from "@components/Footer.astro";
+import ContactDialog from "@components/ContactDialog.astro";
+import { SITE } from "@/site.config";
+import { ClientRouter } from "astro:transitions";
+import { Font } from "astro:assets";
 
 interface Props {
   title: string;
@@ -15,74 +15,76 @@ interface Props {
 
 const { title: pageTitle, description: pageDescription, image } = Astro.props;
 
-const fullTitle = pageTitle?.includes(SITE.name)
-  ? pageTitle
-  : `${pageTitle} · ${SITE.name}`;
+const fullTitle = pageTitle?.includes(SITE.name) ? pageTitle : `${pageTitle} · ${SITE.name}`;
 
 const description = pageDescription || SITE.description;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const ogImageURL = image && Astro.site ? new URL(image, Astro.site) : undefined;
 ---
+
 <html lang="en">
-	<head>
-		<title>{fullTitle}</title>
+  <head>
+    <title>{fullTitle}</title>
 
-		<meta charset="utf-8" />
-		<meta name="title" content={fullTitle} />
-		<meta name="description" content={description} />
-		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<meta name="author" content={SITE.name} />
-		<meta name="robots" content="index, follow" />
+    <meta charset="utf-8" />
+    <meta name="title" content={fullTitle} />
+    <meta name="description" content={description} />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="author" content={SITE.name} />
+    <meta name="robots" content="index, follow" />
 
-		<meta property="og:type" content="website" />
-		<meta property="og:site_name" content={SITE.name} />
-		<meta property="og:title" content={fullTitle} />
-		<meta property="og:description" content={description} />
-		<meta property="og:url" content={canonicalURL} />
-		{ogImageURL && <meta property="og:image" content={ogImageURL} />}
-		<meta name="twitter:card" content={ogImageURL ? 'summary_large_image' : 'summary'} />
-		<meta name="twitter:title" content={fullTitle} />
-		<meta name="twitter:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalURL} />
+    {ogImageURL && <meta property="og:image" content={ogImageURL} />}
+    <meta name="twitter:card" content={ogImageURL ? "summary_large_image" : "summary"} />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
 
-		<meta name="theme-color" content="#f7f6f3" media="(prefers-color-scheme: light)" />
-		<meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f7f6f3" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)" />
 
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<link rel="canonical" href={canonicalURL} />
-		<link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="canonical" href={canonicalURL} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
 
-		<Font cssVariable="--ff-display" preload />
-        <Font cssVariable="--ff-body" preload />
-        <Font cssVariable="--ff-mono" />
+    <Font cssVariable="--ff-display" preload />
+    <Font cssVariable="--ff-body" preload />
+    <Font cssVariable="--ff-mono" />
 
-        {/* Theme Toggle Script */}
-        <script is:inline>
-            // Runs before first paint to avoid a flash of the wrong theme.
-            // Kept in sync by ThemeToggle.astro and re-applied after every
-            // view-transition navigation below.
-            (function () {
-            const stored = localStorage.getItem('theme');
-            const theme =
-                stored ?? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-            document.documentElement.classList.toggle('dark', theme === 'dark');
-            })();
-            document.addEventListener('astro:after-swap', () => {
-                const stored = localStorage.getItem('theme');
-                const theme = stored ?? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-                document.documentElement.classList.toggle('dark', theme === 'dark');
-            });
-        </script>
+    {/* Theme Toggle Script */}
+    <script is:inline>
+      // Runs before first paint to avoid a flash of the wrong theme.
+      // Kept in sync by ThemeToggle.astro and re-applied after every
+      // view-transition navigation below.
+      (function () {
+        const stored = localStorage.getItem("theme");
+        const theme =
+          stored ?? (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.classList.toggle("dark", theme === "dark");
+      })();
+      document.addEventListener("astro:after-swap", () => {
+        const stored = localStorage.getItem("theme");
+        const theme =
+          stored ?? (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.classList.toggle("dark", theme === "dark");
+      });
+    </script>
 
-		<ClientRouter />
-	</head>
-	<body>
-		<a class="skip-link" href="#main">Skip to main content</a>
-	    <Header />
-		<main class="page" id="main" tabindex="-1">
-			<slot />
-		</main>
-		<Footer />
-		<ContactDialog />
-	</body>
+    <ClientRouter />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">
+      Skip to main content
+    </a>
+    <Header />
+    <main class="page" id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+    <ContactDialog />
+  </body>
 </html>

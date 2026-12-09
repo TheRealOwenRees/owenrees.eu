@@ -1,13 +1,13 @@
 ---
-import MainLayout from '@layouts/MainLayout.astro';
-import WorkRow from '@components/WorkRow.astro';
-import { getCollection } from 'astro:content';
+import MainLayout from "@layouts/MainLayout.astro";
+import WorkRow from "@components/WorkRow.astro";
+import { getCollection } from "astro:content";
 
-const allWork = (await getCollection('work', ({ data }) => !data.draft)).toSorted(
+const allWork = (await getCollection("work", ({ data }) => !data.draft)).toSorted(
   (a, b) => b.data.date.getTime() - a.data.date.getTime(),
 );
 
-const count = String(allWork.length).padStart(2, '0');
+const count = String(allWork.length).padStart(2, "0");
 ---
 
 <MainLayout title="Work" description="Selected projects in web and application engineering.">
@@ -25,16 +25,14 @@ const count = String(allWork.length).padStart(2, '0');
       </p>
     </header>
 
-    {
-      allWork.length > 0 ? (
-        <ul class="work-list" role="list">
-          {allWork.map((entry, i) => (
-            <WorkRow entry={entry} position={i + 1} />
-          ))}
-        </ul>
-      ) : (
-        <p class="work-index__empty">No case studies published yet.</p>
-      )
-    }
+    {allWork.length > 0 ? (
+      <ul class="work-list" role="list">
+        {allWork.map((entry, i) => (
+          <WorkRow entry={entry} position={i + 1} />
+        ))}
+      </ul>
+    ) : (
+      <p class="work-index__empty">No case studies published yet.</p>
+    )}
   </section>
 </MainLayout>

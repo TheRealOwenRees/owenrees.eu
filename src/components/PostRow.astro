@@ -1,5 +1,5 @@
 ---
-import type { Post } from '@/data/posts';
+import type { Post } from "@/data/posts";
 
 interface Props {
   post: Post;
@@ -7,16 +7,18 @@ interface Props {
 
 const { post } = Astro.props;
 
-const formattedDate = new Intl.DateTimeFormat('en-GB', {
-  day: '2-digit',
-  month: 'short',
-  year: 'numeric',
+const formattedDate = new Intl.DateTimeFormat("en-GB", {
+  day: "2-digit",
+  month: "short",
+  year: "numeric",
 }).format(new Date(post.date));
 ---
 
 <li class="post-row">
   <a class="post-row__link" href={post.href}>
-    <time class="post-row__date" datetime={post.date}>{formattedDate}</time>
+    <time class="post-row__date" datetime={post.date}>
+      {formattedDate}
+    </time>
     <span class="post-row__title">{post.title}</span>
     <span class="post-row__time">{post.readingTime}</span>
   </a>

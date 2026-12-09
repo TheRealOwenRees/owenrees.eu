@@ -1,11 +1,11 @@
 ---
 title: Inner Square Chess
-summary: Convert chess PGN strings to TeX markdown.
+summary: Master chess endgames.
 role: Creator & Maintainer / Open Source
-date: 2023-01-25
-tags: [OCaml]
-url: https://opam.ocaml.org/packages/pgn_to_tex/
-repo: https://github.com/TheRealOwenRees/pgn_to_tex
+date: 2026-09-25
+stack: [Elixir, Phoenix, PostgreSQL]
+url: https://innersquare.app/
+repo: https://github.com/therealowenrees/chess-endgame-trainer
 featured: true
 draft: false
 ---

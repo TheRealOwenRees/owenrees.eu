@@ -6,21 +6,21 @@ interface Props {
   linkLabel?: string;
 }
 
-const { index, title, href, linkLabel = 'View all' } = Astro.props;
+const { index, title, href, linkLabel = "View all" } = Astro.props;
 ---
 
 <header class="section-head">
   <h2 class="section-head__title">
-    <span class="section-head__index" aria-hidden="true">{index}</span>
+    <span class="section-head__index" aria-hidden="true">
+      {index}
+    </span>
     {title}
   </h2>
 
-  {
-    href && (
-      <a class="section-head__link" href={href}>
-        {linkLabel}
-        <span aria-hidden="true">→</span>
-      </a>
-    )
-  }
+  {href && (
+    <a class="section-head__link" href={href}>
+      {linkLabel}
+      <span aria-hidden="true">→</span>
+    </a>
+  )}
 </header>

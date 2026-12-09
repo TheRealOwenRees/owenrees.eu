@@ -1,9 +1,9 @@
 ---
 title: Exercism - ReScript
-summary: The ReScript learning track at Exercism.org
+summary: The easiest way to find local chess tournaments and clubs in France.
 role: Creator & Maintainer / Open Source
-date: 2026-05-7
-tags: [ReScript, JavaScript, Docker]
+date: 2023-01-20
+stack: [ReScript, JavaScript, Docker]
 url: https://exercism.org/tracks/rescript
 repo: https://github.com/exercism/rescript
 featured: false
