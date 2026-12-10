@@ -3,6 +3,7 @@ import MainLayout from "@layouts/MainLayout.astro";
 import { getCollection, render, type CollectionEntry } from "astro:content";
 import { Image } from "astro:assets";
 import { formatDate } from "@/utils/formatDate";
+import { getWorkCover } from "@/utils/workImages";
 
 export async function getStaticPaths() {
   const entries = await getCollection("work", ({ data }) => !data.draft);
@@ -18,7 +19,8 @@ interface Props {
 }
 
 const { entry } = Astro.props;
-const { title, summary, role, date, stack, url, repo, cover, coverAlt } = entry.data;
+const { title, summary, role, date, stack, url, repo, coverAlt } = entry.data;
+const cover = getWorkCover(entry.id);
 const { Content } = await render(entry);
 
 const formattedDate = formatDate(date);
