@@ -1,4 +1,5 @@
 .navbar-container {
+  position: relative;
   z-index: 40;
   width: 100%;
   padding-block: 1rem;
@@ -23,6 +24,7 @@
 
 .navbar__nav {
   display: flex;
+  margin-inline-start: auto;
   gap: 1.5rem;
   align-items: center;
   font-family: var(--font-mono);
@@ -49,20 +51,158 @@
   text-underline-offset: 0.35em;
 }
 
+/* Social links, the email button and the theme switch travel together: inline
+   in the desktop navbar, grouped into a footer row in the mobile menu. */
+.navbar__meta {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+/* Hamburger control — only shown below the nav breakpoint, and only once the
+   menu script has loaded. Without JS the links stay visible in the navbar. */
+.navbar__toggle {
+  display: none;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  flex-shrink: 0;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition:
+    color 300ms ease,
+    border-color 300ms ease,
+    background-color 300ms ease;
+}
+
+.navbar__toggle:hover {
+  border-color: var(--ink-soft);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.navbar__toggle-bars {
+  display: grid;
+  gap: 4px;
+  width: 1rem;
+}
+
+.navbar__toggle-bar {
+  display: block;
+  height: 1.5px;
+  border-radius: 1px;
+  background: currentColor;
+  transition:
+    transform 200ms ease,
+    opacity 200ms ease;
+}
+
+.navbar__toggle[aria-expanded="true"] .navbar__toggle-bar:nth-child(1) {
+  transform: translateY(5.5px) rotate(45deg);
+}
+
+.navbar__toggle[aria-expanded="true"] .navbar__toggle-bar:nth-child(2) {
+  opacity: 0;
+}
+
+.navbar__toggle[aria-expanded="true"] .navbar__toggle-bar:nth-child(3) {
+  transform: translateY(-5.5px) rotate(-45deg);
+}
+
 @media (max-width: 720px) {
   .navbar {
+    flex-wrap: nowrap;
+    gap: 1rem;
+  }
+
+  .navbar__brand {
+    min-width: 0;
+  }
+
+  .navbar__nav {
+    position: absolute;
+    inset-block-start: 100%;
+    inset-inline: 0;
+    z-index: 1;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    margin: 0;
+    padding: 0 var(--gutter) 0.5rem;
+    background: var(--paper);
+    border-block-end: 1px solid var(--line);
+    box-shadow: 0 1.25rem 1.5rem -1.25rem rgb(0 0 0 / 35%);
+    font-size: 0.85rem;
+  }
+
+  .navbar__link {
+    min-block-size: 48px;
+    padding-block: 0.75rem;
+    border-block-start: 1px solid var(--line);
+    font-size: 0.95rem;
+  }
+
+  .navbar__link:first-child {
+    border-block-start: 0;
+  }
+
+  .navbar__meta {
+    gap: 1rem;
+    padding-block: 0.75rem;
+    border-block-start: 1px solid var(--line);
+  }
+
+  .navbar__meta .theme-toggle {
+    margin-inline-start: auto;
+  }
+
+  .js .navbar__nav[data-open="false"] {
+    display: none;
+  }
+
+  .js .navbar__toggle {
+    display: grid;
+    margin-inline-start: auto;
+  }
+
+  /* No-JS fallback: the toggle cannot work, so lay the links out in the bar. */
+  html:not(.js) .navbar {
     flex-wrap: wrap;
     row-gap: 0.75rem;
   }
 
-  .navbar__brand {
+  html:not(.js) .navbar__brand {
     flex: 1 0 100%;
   }
 
-  .navbar__nav {
+  html:not(.js) .navbar__nav {
+    position: static;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 0.75rem 1.25rem;
     width: 100%;
-    justify-content: space-between;
-    gap: 0.75rem;
-    font-size: 0.72rem;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+    font-size: 0.8rem;
+  }
+
+  html:not(.js) .navbar__link {
+    min-block-size: 24px;
+    padding-block: 0.25rem;
+    border: 0;
+    font-size: 0.8rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar__toggle,
+  .navbar__toggle-bar {
+    transition: none;
   }
 }
