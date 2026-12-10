@@ -18,6 +18,8 @@
   },
   "devDependencies": {
     "@astrojs/compiler-rs": "^0.5.3",
+    "browserslist": "^4.29.6",
+    "lightningcss": "^1.33.0",
     "oxfmt": "^0.82.0",
     "oxlint": "^1.97.0"
   },
