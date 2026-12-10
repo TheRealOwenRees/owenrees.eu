@@ -19,6 +19,9 @@ export default defineConfig({
         targets: browserslistToTargets(browserslist(">= 0.25%")),
       },
     },
+    build: {
+      cssMinify: "lightningcss",
+    },
   },
 
   fonts: [
