@@ -1,6 +1,7 @@
 ---
 import MainLayout from "@layouts/MainLayout.astro";
 import ResumeSection from "@components/ResumeSection.astro";
+import SocialIcons from "@components/SocialIcons.astro";
 import { SITE } from "@/site.config";
 
 const experience = [
@@ -107,15 +108,7 @@ const openSource = [
         tools for manufacturing companies and small businesses, including clients such as RWO GmbH.
       </p>
 
-      <nav class="resume-page__links" aria-label="Elsewhere">
-        <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
-        <a href="https://github.com/therealowenrees" target="_blank" rel="noopener">
-          GitHub<span class="visually-hidden"> (opens in a new tab)</span>
-        </a>
-        <a href="https://www.linkedin.com/in/therealowenrees" target="_blank" rel="noopener">
-          LinkedIn<span class="visually-hidden"> (opens in a new tab)</span>
-        </a>
-      </nav>
+      <SocialIcons />
     </header>
 
     <ResumeSection title="Experience" items={experience} />
