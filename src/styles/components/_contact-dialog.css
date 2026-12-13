@@ -145,14 +145,6 @@
   opacity: 0.7;
 }
 
-/* The shared copy-email component is sized for the home page; calm it down
-   inside the compose window. */
-.contact-dialog__row--to .copy-email__address {
-  font-family: var(--font-body);
-  font-size: 0.95rem;
-  text-underline-offset: 3px;
-}
-
 /* Footer ------------------------------------------------------------------ */
 
 .contact-dialog__foot {

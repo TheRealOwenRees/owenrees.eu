@@ -3,7 +3,6 @@ import MainLayout from "@layouts/MainLayout.astro";
 import SectionHeader from "@components/SectionHeader.astro";
 import WorkRow from "@components/WorkRow.astro";
 import PostRow from "@components/PostRow.astro";
-import CopyEmail from "@components/CopyEmail.astro";
 import { SITE } from "@/site.config";
 // import { POSTS } from '@/data/posts';
 import { getCollection } from "astro:content";
@@ -187,9 +186,6 @@ const featuredProjects = (await getCollection("work", ({ data }) => !data.draft 
           →
         </span>
       </button>
-
-      <CopyEmail email={SITE.email} />
-
       <p class="contact__note">Replies within two working days.</p>
     </div>
   </section>

@@ -1,5 +1,4 @@
 ---
-import CopyEmail from "./CopyEmail.astro";
 import { SITE } from "@/site.config";
 
 const dialogId = "contact-dialog";
@@ -40,7 +39,6 @@ const dialogId = "contact-dialog";
       <span class="contact-dialog__label" aria-hidden="true">
         To
       </span>
-      <CopyEmail email={SITE.email} id="contact-dialog-email" />
     </div>
 
     <div class="contact-dialog__row">
