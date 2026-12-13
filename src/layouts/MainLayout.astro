@@ -4,7 +4,6 @@ import Header from "@components/Header.astro";
 import Footer from "@components/Footer.astro";
 import ContactDialog from "@components/ContactDialog.astro";
 import { SITE } from "@/site.config";
-import { ClientRouter } from "astro:transitions";
 import { Font } from "astro:assets";
 
 interface Props {
@@ -58,8 +57,7 @@ const ogImageURL = image && Astro.site ? new URL(image, Astro.site) : undefined;
     {/* Theme Toggle Script */}
     <script is:inline>
       // Runs before first paint to avoid a flash of the wrong theme.
-      // Kept in sync by ThemeToggle.astro and re-applied after every
-      // view-transition navigation below.
+      // Kept in sync by ThemeToggle.astro after the toggle is clicked.
       (function () {
         // Enables JS-only UI (e.g. the mobile nav toggle) while leaving a
         // usable static fallback when scripting is unavailable.
@@ -70,12 +68,6 @@ const ogImageURL = image && Astro.site ? new URL(image, Astro.site) : undefined;
           stored ?? (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
         document.documentElement.classList.toggle("dark", theme === "dark");
       })();
-      document.addEventListener("astro:after-swap", () => {
-        const stored = localStorage.getItem("theme");
-        const theme =
-          stored ?? (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-        document.documentElement.classList.toggle("dark", theme === "dark");
-      });
     </script>
 
     <!-- Matomo -->
@@ -99,8 +91,6 @@ const ogImageURL = image && Astro.site ? new URL(image, Astro.site) : undefined;
       })();
     </script>
     <!-- End Matomo Code -->
-
-    <ClientRouter />
   </head>
   <body>
     <a class="skip-link" href="#main">
