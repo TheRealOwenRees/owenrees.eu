@@ -76,7 +76,7 @@
   padding-block: 1.5rem;
 
   &:not(:last-child) {
-      border-bottom: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
   }
 }
 

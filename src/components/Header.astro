@@ -75,44 +75,38 @@ const currentPath = Astro.url.pathname;
     return document.querySelector('[data-nav-panel][data-open="true"]') !== null;
   }
 
-  const root = document.documentElement;
+  // Listeners are delegated so any click can dismiss the menu, including ones
+  // that land outside the panel.
+  document.addEventListener("click", (event) => {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
 
-  // Delegated listeners survive view-transition navigations, which replace the
-  // header markup without re-running this module.
-  if (!root.dataset.navMenuBound) {
-    root.dataset.navMenuBound = "true";
+    if (target.closest("[data-nav-toggle]")) {
+      setNavOpen(!isNavOpen());
+      return;
+    }
 
-    document.addEventListener("click", (event) => {
-      const target = event.target;
-      if (!(target instanceof Element)) return;
+    if (!isNavOpen()) return;
 
-      if (target.closest("[data-nav-toggle]")) {
-        setNavOpen(!isNavOpen());
-        return;
-      }
+    // Clicks inside the menu leave it alone unless they follow a link; every
+    // other click (including the contact and theme controls) dismisses it.
+    if (target.closest("[data-nav-panel]")) {
+      if (target.closest("a")) setNavOpen(false);
+      return;
+    }
 
-      if (!isNavOpen()) return;
+    setNavOpen(false);
+  });
 
-      // Clicks inside the menu leave it alone unless they follow a link; every
-      // other click (including the contact and theme controls) dismisses it.
-      if (target.closest("[data-nav-panel]")) {
-        if (target.closest("a")) setNavOpen(false);
-        return;
-      }
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && isNavOpen()) {
+      setNavOpen(false, true);
+    }
+  });
 
-      setNavOpen(false);
-    });
-
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && isNavOpen()) {
-        setNavOpen(false, true);
-      }
-    });
-
-    // The menu only exists below the nav breakpoint. Reset its state when the
-    // viewport grows so it cannot reopen stale when the viewport shrinks again.
-    window.matchMedia("(min-width: 721px)").addEventListener("change", (event) => {
-      if (event.matches) setNavOpen(false);
-    });
-  }
+  // The menu only exists below the nav breakpoint. Reset its state when the
+  // viewport grows so it cannot reopen stale when the viewport shrinks again.
+  window.matchMedia("(min-width: 721px)").addEventListener("change", (event) => {
+    if (event.matches) setNavOpen(false);
+  });
 </script>
