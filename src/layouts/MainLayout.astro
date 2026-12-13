@@ -19,6 +19,19 @@ const fullTitle = pageTitle?.includes(SITE.name) ? pageTitle : `${pageTitle} · 
 const description = pageDescription || SITE.description;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const ogImageURL = image && Astro.site ? new URL(image, Astro.site) : undefined;
+
+// Matomo image beacon: one request, no JavaScript and no cookies. `url` and
+// `action_name` are baked in at build time because a static page cannot read
+// its own query string (so there is no UTM attribution — by design).
+const analyticsURL = new URL("https://analytics.owenrees.eu/matomo.php");
+analyticsURL.search = new URLSearchParams({
+  idsite: "1",
+  rec: "1",
+  apiv: "1",
+  send_image: "1",
+  url: canonicalURL.href,
+  action_name: fullTitle,
+}).toString();
 ---
 
 <html lang="en">
@@ -69,28 +82,6 @@ const ogImageURL = image && Astro.site ? new URL(image, Astro.site) : undefined;
         document.documentElement.classList.toggle("dark", theme === "dark");
       })();
     </script>
-
-    <!-- Matomo -->
-    <script is:inline defer>
-      var _paq = (window._paq = window._paq || []);
-      /* tracker methods like "setCustomDimension" should be called before "trackPageView" */
-      _paq.push(["setDoNotTrack", true]);
-      _paq.push(["disableCookies"]);
-      _paq.push(["trackPageView"]);
-      _paq.push(["enableLinkTracking"]);
-      (function () {
-        var u = "//analytics.owenrees.eu/";
-        _paq.push(["setTrackerUrl", u + "matomo.php"]);
-        _paq.push(["setSiteId", "1"]);
-        var d = document,
-          g = d.createElement("script"),
-          s = d.getElementsByTagName("script")[0];
-        g.async = true;
-        g.src = u + "matomo.js";
-        s.parentNode.insertBefore(g, s);
-      })();
-    </script>
-    <!-- End Matomo Code -->
   </head>
   <body>
     <a class="skip-link" href="#main">
@@ -102,5 +93,8 @@ const ogImageURL = image && Astro.site ? new URL(image, Astro.site) : undefined;
     </main>
     <Footer />
     <ContactDialog />
+
+    <!-- Matomo image beacon. Kept last so it never delays the page. -->
+    <img src={analyticsURL} width="1" height="1" alt="" aria-hidden="true" decoding="async" />
   </body>
 </html>
