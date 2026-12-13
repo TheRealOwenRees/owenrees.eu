@@ -1,11 +1,11 @@
 export const SITE = {
   name: "Owen Rees",
   brandName: "~/owenrees.eu",
-  role: "Product design & frontend engineering",
+  role: "Product & Eeb Engineering",
   email: "owen@owenrees.eu",
   tagline: "Web application engineering & accessibility auditing.",
   description:
-    "Portfolio of Owen Rees — web application engineering, with an emphasis on speed, accessibility, and the details most people skip.",
+    "End-to-end web application engineering, with an emphasis on speed, accessibility, and the details most people skip.",
   status: "Accepting new clients for",
   location: "Maine-et-Loire, France",
   timezone: "CET",
