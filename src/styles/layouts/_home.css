@@ -408,14 +408,7 @@
   font-size: 0.7rem;
 }
 
-.copy-email {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.6rem 0.9rem;
-}
-
-.copy-email__address {
+.contact__email {
   color: var(--ink);
   font-family: var(--font-display);
   font-size: clamp(1.25rem, 1rem + 1vw, 1.65rem);
@@ -423,60 +416,10 @@
   text-decoration-color: var(--ink-soft);
   text-underline-offset: 4px;
   transition: text-decoration-color 150ms ease;
-}
 
-.copy-email__address:hover {
-  text-decoration-color: var(--ink);
-}
-
-.copy-email__copy {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.copy-email__button {
-  min-inline-size: 24px;
-  min-block-size: 24px;
-  padding: 0.35rem 0.55rem;
-  border: 1px solid var(--line);
-  background-color: transparent;
-  color: var(--ink-soft);
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition:
-    color 150ms ease,
-    border-color 150ms ease;
-}
-
-.copy-email__button:hover {
-  border-color: var(--ink-soft);
-  color: var(--ink);
-}
-
-.copy-email__button[data-copied] {
-  border-color: var(--ink);
-  color: var(--ink);
-}
-
-.copy-email__button[data-failed] {
-  border-color: var(--ink);
-  color: var(--ink);
-}
-
-.copy-email__tip {
-  color: var(--ink-soft);
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
-  opacity: 0;
-  transition: opacity 150ms ease;
-}
-
-.copy-email__tip:not(:empty) {
-  opacity: 1;
+  &:hover {
+    text-decoration-color: var(--ink);
+  }
 }
 
 /* --------------------------------------------------------------------------

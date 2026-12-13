@@ -186,6 +186,9 @@ const featuredProjects = (await getCollection("work", ({ data }) => !data.draft 
           →
         </span>
       </button>
+      <a class="contact__email" href={`mailto:${SITE.email}`}>
+        {SITE.email}
+      </a>
       <p class="contact__note">Replies within two working days.</p>
     </div>
   </section>

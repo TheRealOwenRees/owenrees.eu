@@ -121,6 +121,19 @@
   color: var(--signal-ink);
 }
 
+.contact-dialog__email {
+  color: var(--ink);
+  font-size: 0.95rem;
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 3px;
+  transition: text-decoration-color 150ms ease;
+
+  &:hover {
+    text-decoration-color: var(--ink);
+  }
+}
+
 .contact-dialog__row input,
 .contact-dialog__row textarea {
   width: 100%;
