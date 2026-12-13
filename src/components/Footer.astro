@@ -1,4 +1,5 @@
 ---
+import SocialIcons from "./SocialIcons.astro";
 import { SITE } from "@/site.config";
 const year = new Date().getFullYear();
 ---
@@ -9,15 +10,7 @@ const year = new Date().getFullYear();
   </p>
 
   <div class="footer__links">
-    <a href={`mailto:${SITE.email}`} class="footer__link">
-      {SITE.email}
-    </a>
-    {SITE.social.map((link) => (
-      <a href={link.href} class="footer__link" rel="me noopener" target="_blank">
-        {link.label}
-        <span class="visually-hidden"> (opens in a new tab)</span>
-      </a>
-    ))}
+    <SocialIcons />
     <a href="#top" class="footer__link">
       Top ↑
     </a>

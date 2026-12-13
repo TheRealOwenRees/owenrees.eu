@@ -1,3 +1,9 @@
+.social-icons {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
 .social-icon {
   display: inline-flex;
   padding: 0.35rem;
