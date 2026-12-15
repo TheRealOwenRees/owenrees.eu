@@ -1,7 +1,7 @@
 export const SITE = {
   name: "Owen Rees",
   brandName: "~/owenrees.eu",
-  role: "Product & Eeb Engineering",
+  role: "Product & Web Engineering",
   email: "owen@owenrees.eu",
   tagline: "Web application engineering & accessibility auditing.",
   description:
